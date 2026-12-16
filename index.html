@@ -1,0 +1,1538 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía Interactiva — Ultra Hardcore Mod (v0.1.1)</title>
+<style>
+  :root {
+    --bg: #0a0e16;
+    --bg2: #111826;
+    --card: #161f30;
+    --card-alt: #1b273c;
+    --border: #263652;
+    --text: #eaf0fa;
+    --muted: #9eb0cf;
+    --red: #fb7185;
+    --blue: #38bdf8;
+    --green: #34d399;
+    --amber: #fbbf24;
+    --purple: #c084fc;
+    --orange: #fb923c;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --sans: 'Segoe UI', system-ui, -apple-system, Roboto, Ubuntu, sans-serif;
+    --fz: 16px;
+  }
+  * { box-sizing: border-box; }
+  html { font-size: var(--fz); scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.68;
+    display: flex;
+    min-height: 100vh;
+  }
+
+  /* Sidebar */
+  .sidebar {
+    width: 295px;
+    flex-shrink: 0;
+    background: var(--bg2);
+    border-right: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    padding: 16px 14px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .brand {
+    padding: 12px 14px;
+    background: linear-gradient(135deg, rgba(251,113,133,.18), rgba(56,189,248,.12));
+    border: 1px solid rgba(251,113,133,.38);
+    border-radius: 12px;
+  }
+  .brand h1 { margin: 0; font-size: 1.05rem; letter-spacing: .04em; color: #fff; }
+  .brand small { color: var(--muted); font-size: .78rem; display: block; margin-top: 2px; }
+
+  .toolbar-mini {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .btn-sm {
+    cursor: pointer;
+    flex: 1;
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 8px;
+    font-size: .78rem;
+    font-weight: 600;
+    transition: .15s;
+    text-align: center;
+  }
+  .btn-sm:hover, .btn-sm.active {
+    background: var(--blue);
+    color: #05131f;
+    border-color: var(--blue);
+  }
+
+  .search-box input {
+    width: 100%;
+    padding: 9px 12px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-size: .88rem;
+    outline: none;
+  }
+  .search-box input:focus { border-color: var(--blue); }
+  .search-count { font-size: .75rem; color: var(--muted); margin-top: 4px; padding-left: 3px; }
+
+  .nav-group-label {
+    font-size: .7rem;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    color: var(--muted);
+    margin: 8px 6px 2px;
+    font-weight: 700;
+  }
+  .nav-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 2px; }
+  .nav-list a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 10px;
+    border-radius: 8px;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: .86rem;
+    transition: .14s;
+  }
+  .nav-list a:hover { background: var(--card); color: #fff; }
+  .nav-list a.active {
+    background: rgba(56,189,248,.16);
+    color: #fff;
+    border: 1px solid rgba(56,189,248,.4);
+  }
+  .nav-ico { width: 20px; text-align: center; font-size: .95rem; }
+
+  /* Main */
+  .main {
+    flex: 1;
+    min-width: 0;
+    padding: 26px 34px 90px;
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+  .top-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 18px;
+    padding: 10px 14px;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+  .mode-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+  .font-ctrl { display: flex; align-items: center; gap: 6px; font-size: .82rem; color: var(--muted); }
+
+  .hero {
+    background: linear-gradient(135deg, #1b1325 0%, #101d32 60%, #0e2427 100%);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px 26px;
+    margin-bottom: 22px;
+  }
+  .hero h2 { margin: 0 0 8px; font-size: 1.65rem; line-height: 1.25; }
+  .hero p { margin: 0; color: var(--muted); max-width: 70ch; }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .pill {
+    font-family: var(--mono);
+    font-size: .75rem;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(255,255,255,.05);
+    border: 1px solid var(--border);
+  }
+
+  section.chapter {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px 26px;
+    margin-bottom: 20px;
+    animation: fadeIn .18s ease;
+  }
+  @keyframes fadeIn { from { opacity: .4; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  section.chapter.hidden-chapter { display: none; }
+
+  .chapter-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 12px;
+    margin-bottom: 18px;
+  }
+  .chapter-head h3 { margin: 0; font-size: 1.35rem; display: flex; align-items: center; gap: 10px; }
+  .tag {
+    font-family: var(--mono);
+    font-size: .72rem;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: var(--card-alt);
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+  .lead {
+    font-size: 1.02rem;
+    color: #d7e3f7;
+    max-width: 76ch;
+    margin-top: 0;
+  }
+  p, li { max-width: 76ch; }
+  h4 { margin: 22px 0 10px; font-size: 1.05rem; color: var(--blue); }
+  ul, ol { padding-left: 20px; margin: 6px 0 14px; }
+  li { margin-bottom: 5px; }
+  code {
+    font-family: var(--mono);
+    font-size: .84em;
+    background: rgba(255,255,255,.07);
+    padding: 2px 6px;
+    border-radius: 5px;
+    color: #fde68a;
+  }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; margin: 10px 0; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 10px 0; }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 15px 17px;
+  }
+  .card h5 {
+    margin: 0 0 8px;
+    font-size: .98rem;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .card p { margin: 4px 0; color: var(--muted); font-size: .9rem; }
+
+  .callout {
+    border-left: 4px solid var(--amber);
+    background: rgba(251,191,36,.08);
+    padding: 12px 16px;
+    border-radius: 0 10px 10px 0;
+    margin: 14px 0;
+    font-size: .93rem;
+  }
+  .callout.danger { border-left-color: var(--red); background: rgba(251,113,133,.09); }
+  .callout.info { border-left-color: var(--blue); background: rgba(56,189,248,.09); }
+  .callout.ok { border-left-color: var(--green); background: rgba(52,211,153,.09); }
+
+  .table-wrap { overflow-x: auto; margin: 12px 0 16px; border-radius: 12px; border: 1px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; font-size: .89rem; background: var(--card); }
+  th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+  th { background: var(--card-alt); color: #fff; font-weight: 600; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: rgba(255,255,255,.03); }
+  tr.hidden-row { display: none; }
+
+  /* Interactive widgets */
+  .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px; }
+  .chip-btn {
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    padding: 8px 13px;
+    border-radius: 999px;
+    font-size: .86rem;
+    transition: .15s;
+    user-select: none;
+  }
+  .chip-btn:hover { border-color: var(--blue); }
+  .chip-btn.selected {
+    background: rgba(251,113,133,.2);
+    border-color: var(--red);
+    color: #fff;
+    font-weight: 600;
+  }
+  .chip-btn.active {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: #04131f;
+    font-weight: 700;
+  }
+
+  /* Skill simulator */
+  .skill-sim-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(275px, 1fr)); gap: 12px; }
+  .cat-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+  }
+  .cat-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .skill-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 0;
+    border-bottom: 1px dashed rgba(255,255,255,.07);
+  }
+  .skill-row:last-child { border-bottom: none; }
+  .rank-dots { display: flex; gap: 4px; }
+  .rank-dot {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: .78rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .rank-dot.on {
+    background: var(--green);
+    color: #042116;
+    border-color: var(--green);
+    font-weight: 700;
+  }
+  .rank-dot.locked { opacity: .45; }
+
+  /* Gear simulator */
+  .sim-panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    margin-top: 10px;
+  }
+  .stat-bars { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-top: 12px; }
+  .stat-kpi {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+  .stat-kpi small { color: var(--muted); display: block; font-size: .76rem; }
+  .stat-kpi strong { font-size: 1.15rem; color: #fff; font-family: var(--mono); }
+
+  /* Checklist */
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 9px 12px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    cursor: pointer;
+    margin-bottom: 8px;
+  }
+  .check-item input { margin-top: 4px; transform: scale(1.2); accent-color: var(--green); }
+  .check-item.done { opacity: .65; text-decoration: line-through; }
+
+  /* Recipes */
+  .recipes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 12px; }
+  .recipe-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 13px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    cursor: pointer;
+    transition: .14s;
+  }
+  .recipe-card:hover { border-color: var(--blue); transform: translateY(-2px); }
+  .recipe-title { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-weight: 700; font-size: .94rem; }
+  .craft-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+    background: #0c121e;
+    padding: 6px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+  }
+  .craft-slot {
+    min-height: 36px;
+    background: #1a253a;
+    border: 1px solid #2d3e5e;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 3px;
+    font-size: .72rem;
+    line-height: 1.15;
+  }
+  .craft-slot.empty { background: #0f1522; border-style: dashed; border-color: #1f2b42; color: transparent; }
+  .ing-list { display: flex; flex-wrap: wrap; gap: 5px; }
+  .ing-chip { font-size: .78rem; padding: 3px 8px; border-radius: 6px; background: #0e1524; border: 1px solid var(--border); }
+
+  /* Details / Accordions */
+  details {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    margin-bottom: 10px;
+    overflow: hidden;
+  }
+  summary {
+    cursor: pointer;
+    padding: 11px 15px;
+    font-weight: 600;
+    background: var(--card-alt);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    list-style: none;
+  }
+  summary::-webkit-details-marker { display: none; }
+  .details-body { padding: 12px 15px; }
+
+  /* Chapter footer nav */
+  .pager {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 22px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+  .pager button {
+    cursor: pointer;
+    background: var(--card-alt);
+    color: #fff;
+    border: 1px solid var(--border);
+    padding: 9px 16px;
+    border-radius: 9px;
+    font-weight: 600;
+  }
+  .pager button:hover { border-color: var(--blue); background: var(--card); }
+  .pager button:disabled { opacity: .35; cursor: default; }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(3, 6, 12, .75);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    z-index: 80;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    max-width: 520px;
+    width: 100%;
+    padding: 20px 22px;
+    box-shadow: 0 20px 50px rgba(0,0,0,.6);
+  }
+  .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .modal-close { cursor: pointer; background: var(--card); color: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 4px 10px; font-weight: 700; }
+
+  .mobile-toggle {
+    display: none;
+    position: fixed;
+    bottom: 16px;
+    right: 16px;
+    z-index: 60;
+    background: var(--blue);
+    color: #04131f;
+    border: none;
+    border-radius: 999px;
+    padding: 11px 18px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 10px 28px rgba(0,0,0,.5);
+  }
+  @media (max-width: 940px) {
+    .sidebar { position: fixed; left: -310px; z-index: 50; transition: left .2s; }
+    .sidebar.open { left: 0; }
+    .main { padding: 16px 14px 86px; }
+    .mobile-toggle { display: block; }
+  }
+</style>
+</head>
+<body>
+
+<button class="mobile-toggle" onclick="document.querySelector('.sidebar').classList.toggle('open')">☰ Menú</button>
+
+<aside class="sidebar">
+  <div class="brand">
+    <h1>ULTRA HARDCORE</h1>
+    <small>Guía interactiva · JAR v0.1.1 (MC 1.21.11)</small>
+  </div>
+
+  <div class="search-box">
+    <input id="globalSearch" type="search" placeholder="Buscar cualquier cosa...">
+    <div id="searchStatus" class="search-count">Modo: lectura por capítulos</div>
+  </div>
+
+  <div class="toolbar-mini">
+    <button class="btn-sm active" id="btnViewFocus" onclick="setViewMode('focus')">Por capítulos</button>
+    <button class="btn-sm" id="btnViewAll" onclick="setViewMode('all')">Ver todo</button>
+  </div>
+
+  <div class="nav-group-label">Herramientas rápidas</div>
+  <ul class="nav-list">
+    <li><a href="#s0" data-sec="s0" class="active"><span class="nav-ico">🧭</span> Inicio y primeros pasos</a></li>
+    <li><a href="#s_doctor" data-sec="s_doctor"><span class="nav-ico">🩺</span> Doctor interactivo (Triaje)</a></li>
+    <li><a href="#s8" data-sec="s8"><span class="nav-ico">⚡</span> Simulador de habilidades (K)</a></li>
+    <li><a href="#s9" data-sec="s9"><span class="nav-ico">🛡️</span> Simulador de equipo y armas</a></li>
+    <li><a href="#s15" data-sec="s15"><span class="nav-ico">🔨</span> Recetario interactivo (69)</a></li>
+  </ul>
+
+  <div class="nav-group-label">Supervivencia y salud</div>
+  <ul class="nav-list">
+    <li><a href="#s2" data-sec="s2"><span class="nav-ico">🩸</span> Heridas, fracturas y curación</a></li>
+    <li><a href="#s3" data-sec="s3"><span class="nav-ico">💧</span> Hidratación y calidad del agua</a></li>
+    <li><a href="#s4" data-sec="s4"><span class="nav-ico">🌡️</span> Temperatura, clima y forros</a></li>
+    <li><a href="#s5" data-sec="s5"><span class="nav-ico">🍖</span> Nutrición y caducidad</a></li>
+    <li><a href="#s6" data-sec="s6"><span class="nav-ico">🦠</span> Enfermedades y síntomas</a></li>
+    <li><a href="#s7" data-sec="s7"><span class="nav-ico">👁️</span> Sueño, insomnio y El Gigante</a></li>
+  </ul>
+
+  <div class="nav-group-label">Mundo, enemigos y config</div>
+  <ul class="nav-list">
+    <li><a href="#s10" data-sec="s10"><span class="nav-ico">🕷️</span> IA de mobs, variantes y asedios</a></li>
+    <li><a href="#s11" data-sec="s11"><span class="nav-ico">📈</span> Amenaza y Trial Chambers</a></li>
+    <li><a href="#s12" data-sec="s12"><span class="nav-ico">🌑</span> Eventos mundiales e invasiones</a></li>
+    <li><a href="#s13" data-sec="s13"><span class="nav-ico">🌋</span> Desastres naturales (9)</a></li>
+    <li><a href="#s14" data-sec="s14"><span class="nav-ico">🧱</span> Reglas del mundo e integración</a></li>
+    <li><a href="#s16" data-sec="s16"><span class="nav-ico">⚙️</span> Comandos y configuración (290)</a></li>
+  </ul>
+</aside>
+
+<main class="main">
+  <div class="top-bar">
+    <div class="mode-pills">
+      <span class="pill" style="color:var(--green)">✓ Todo verificado en el JAR</span>
+      <span class="pill" id="activeChapterBadge">Viendo: Inicio y primeros pasos</span>
+    </div>
+    <div class="font-ctrl">
+      <span>Texto:</span>
+      <button class="btn-sm" onclick="changeFont(-1)">A−</button>
+      <button class="btn-sm" onclick="changeFont(1)">A+</button>
+    </div>
+  </div>
+
+  <!-- 00: INICIO -->
+  <section class="chapter" id="s0">
+    <div class="hero">
+      <h2>Ultra Hardcore — Guía Completa de Supervivencia</h2>
+      <p>Usa el menú lateral para ir al tema que necesites, prueba el <strong>Doctor interactivo</strong> si tienes una emergencia en tu partida, o arma tu build con los simuladores de <strong>Habilidades</strong> y <strong>Equipo</strong>. Si prefieres leer todo seguido, cambia a <em>Ver todo</em>.</p>
+      <div class="pill-row">
+        <span class="pill">Mod ID: <code>ultrahardcore</code></span>
+        <span class="pill">MC <code>~1.21.11</code> · Fabric <code>&gt;=0.20.1</code></span>
+        <span class="pill">Tecla Habilidades: <code>K</code></span>
+        <span class="pill">Presets: <code>easy 0.6× · normal 1.0× · hard 1.5× · nightmare 2.5×</code></span>
+      </div>
+    </div>
+
+    <h4>Checklist rápido: tus primeros 3 días (Etapa 0: Aprendizaje)</h4>
+    <p class="lead">Durante los primeros <strong>3 días</strong> no hay asedios a tu base ni invasiones. Aprovecha para completar esto (tu progreso se guarda en el navegador):</p>
+    <div id="checklistBox"></div>
+
+    <h4>Los 4 pilares que cambian respecto a Minecraft normal</h4>
+    <div class="grid-2">
+      <div class="card">
+        <h5>1. No hay curación automática</h5>
+        <p>Comer comida normal llena el hambre, pero <strong>solo curas</strong> usando tu <em>reserva médica</em> (durmiendo bien +6 HP, comiendo cocinado/nutritivo, cataplasmas, vendas o botiquines).</p>
+      </div>
+      <div class="card">
+        <h5>2. El agua y la temperatura matan</h5>
+        <p>Beber agua de río/pantano te puede dar parásitos o intoxicación; el océano deshidrata más. Llevar armadura metálica al sol da golpe de calor; mojarte con frío provoca hipotermia y fiebre.</p>
+      </div>
+      <div class="card">
+        <h5>3. Mobs más listos (y rompen refugios)</h5>
+        <p>Oyen ruido, recuerdan dónde estuviste (10 s), escapan de barcas (1.5 s), tienen 7 variantes y desde el día 3+ pueden romper puertas, madera y muros blandos.</p>
+      </div>
+      <div class="card">
+        <h5>4. Regla de Balance (<code>neverInvulnerable</code>)</h5>
+        <p>Ninguna combinación de equipo o habilidades te vuelve inmortal: siempre recibes mínimo <strong>35 %</strong> de daño y <strong>25 %</strong> de duración de inmunidad reducida.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOCTOR INTERACTIVO -->
+  <section class="chapter" id="s_doctor">
+    <div class="chapter-head">
+      <h3>🩺 Doctor interactivo (Triaje de síntomas)</h3>
+      <span class="tag">Diagnóstico al instante</span>
+    </div>
+    <p class="lead">Marca lo que te aparece en el HUD o en el chat y te diré qué tienes exactamente, cuál es el peligro y cómo curarlo ahora mismo.</p>
+    <div class="chip-row" id="symptomChips"></div>
+    <div id="doctorResult" class="callout info">
+      Selecciona uno o más síntomas arriba para obtener el diagnóstico y tratamiento paso a paso.
+    </div>
+  </section>
+
+  <!-- 02: SALUD -->
+  <section class="chapter" id="s2">
+    <div class="chapter-head">
+      <h3>🩸 Salud, heridas, fracturas y medicina</h3>
+      <span class="tag">modules.health</span>
+    </div>
+    <p class="lead">Sin regeneración natural: toda curación pasa por la <strong>reserva médica</strong> (<code>regenPool</code>, máx. 20 HP), que cura <strong>1 punto cada 2 s</strong> (×1.5 si estás <em>Bien alimentado</em>) siempre que tengas comida &gt; 6 y agua &gt; 0.</p>
+
+    <div class="grid-3">
+      <div class="card">
+        <h5>Sangrado (I–III)</h5>
+        <p><strong>I:</strong> 0.125 HP/s (coagula solo en ~90 s).<br><strong>II:</strong> 0.25 HP/s (no coagula).<br><strong>III:</strong> 0.5 HP/s (no coagula).<br>Correr lo empeora ×1.5.</p>
+      </div>
+      <div class="card">
+        <h5>Infección</h5>
+        <p>Por heridas abiertas, trapos sucios, agua (×2) o golpes de no-muertos.<br><strong>Moderada (≥30):</strong> debilita.<br><strong>Grave (≥60):</strong> −1 HP cada 30 s + fiebre.</p>
+      </div>
+      <div class="card">
+        <h5>Esguince y Fractura</h5>
+        <p><strong>Esguince (~7+ blq):</strong> cojera; sana en 1 día (×2 con férula).<br><strong>Fractura (~11+ blq):</strong> solo sana con férula en 3 días; correr sin férula hace daño.</p>
+      </div>
+    </div>
+
+    <details open>
+      <summary><span>Zonas del cuerpo afectadas y duración de vendajes</span><span class="tag">6 zonas</span></summary>
+      <div class="details-body">
+        <p>Al recibir una herida aleatoria: <strong>Torso (30 %)</strong>, <strong>Brazo der. (20 %)</strong>, <strong>Brazo izq. (20 %)</strong>, <strong>Cabeza (10 %)</strong>, <strong>Pierna der. (10 %)</strong>, <strong>Pierna izq. (10 %)</strong>. Máximo 3 heridas abiertas a la vez.</p>
+        <p><strong>Duración sobre el cuerpo:</strong> Trapo 10 min (12,000t) · Venda 15 min (18,000t) · Venda estéril 20 min (24,000t) · Cataplasma 7.5 min (9,000t). Los trapos se ensucian y generan riesgo de infección si no los limpias con antiséptico.</p>
+      </div>
+    </details>
+
+    <h4>Los 15 ítems médicos y tratamientos</h4>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Ítem</th><th>Uso</th><th>Stack</th><th>Qué hace exactamente</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Trapo</strong> (<code>rag</code>)</td><td>1.5 s</td><td>16</td><td>Tapa herida abierta y frena sangrado (máx. nivel I). <em>Sucio:</em> puede infectar.</td></tr>
+          <tr><td><strong>Venda</strong> (<code>bandage</code>)</td><td>2.0 s</td><td>16</td><td>Cierra herida, reduce sangrado a nivel I máx. y suma +1 HP al regenPool.</td></tr>
+          <tr><td><strong>Venda estéril</strong> (<code>sterile_bandage</code>)</td><td>2.0 s</td><td>16</td><td>Baja sangrado hasta 2 niveles, cierra herida, limpia riesgo (−50) y suma +2 HP.</td></tr>
+          <tr><td><strong>Antiséptico</strong> (<code>antiseptic</code>)</td><td>1.5 s</td><td>8</td><td>Desinfecta heridas y vendajes sucios; frena infección leve (&lt;30). Devuelve frasco.</td></tr>
+          <tr><td><strong>Férula</strong> (<code>splint</code>)</td><td>3.0 s</td><td>4</td><td>Entablilla esguince (cura ×2) o fractura (permite curar en 3 días y evita dolor al correr).</td></tr>
+          <tr><td><strong>Analgésicos</strong> (<code>painkillers</code>)</td><td>1.2 s</td><td>16</td><td>5 min (6,000t) sin dolor ni cojera y baja algo la fiebre. No cura la lesión.</td></tr>
+          <tr><td><strong>Antibióticos</strong> (<code>antibiotics</code>)</td><td>1.6 s</td><td>8</td><td>Activos 8 min (9,600t) contra infección; las graves pueden requerir 2 dosis.</td></tr>
+          <tr><td><strong>Cataplasma de hierbas</strong></td><td>2.0 s</td><td>16</td><td>Cubre herida, limpia −15 riesgo y suma +3 HP al regenPool.</td></tr>
+          <tr><td><strong>Botiquín</strong> (<code>medkit</code>)</td><td>5.0 s</td><td>1</td><td>Detiene todo sangrado, cierra y desinfecta todas las heridas y suma +10 HP al regenPool.</td></tr>
+          <tr><td><strong>Carbón activado</strong></td><td>1.2 s</td><td>—</td><td>Acorta la intoxicación a la mitad y resta 1 min (1,200t) extra.</td></tr>
+          <tr><td><strong>Infusión de hierbas</strong></td><td>1.6 s</td><td>—</td><td>Controla la fiebre 5 min e hidrata un poco. Devuelve frasco.</td></tr>
+          <tr><td><strong>Antiparasitario</strong></td><td>1.2 s</td><td>—</td><td>Expulsa parásitos (nivel III puede necesitar 2 dosis).</td></tr>
+          <tr><td><strong>Infusión calmante</strong></td><td>1.6 s</td><td>—</td><td>Calma alteraciones perceptivas y mente nocturna durante 10 min. Devuelve frasco.</td></tr>
+          <tr><td><strong>Tónico estabilizador</strong></td><td>1.6 s</td><td>—</td><td>Controla el temblor de manos durante 10 min. Devuelve frasco.</td></tr>
+          <tr><td><strong>Infusión de amapola</strong></td><td>1.6 s</td><td>—</td><td>Calma insomnio y seda 5 min para dormir seguro. Devuelve frasco.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><em>Tip:</em> Craftea la <strong>Guía médica</strong> (libro + trapo + polvo de hueso) para consultar las 16 fichas dentro del juego.</p>
+  </section>
+
+  <!-- 03: HIDRATACION -->
+  <section class="chapter" id="s3">
+    <div class="chapter-head">
+      <h3>💧 Hidratación, calidad del agua y cantimplora</h3>
+      <span class="tag">modules.hydration</span>
+    </div>
+    <p class="lead">Gastas <strong>35 de agua por día</strong> (20 min), multiplicado por calor (×2.5 con ≥38.3 °C), Nether (×1.5), esprintar (×2.0), nadar (×1.5), fiebre, intoxicación o parásitos III (×1.2).</p>
+    <div class="grid-3">
+      <div class="card"><h5>Sed I (Agua ≤ 25)</h5><p>Te cansas antes.</p></div>
+      <div class="card"><h5>Sed II (Agua ≤ 10)</h5><p>Te cuesta moverte y pelear.</p></div>
+      <div class="card"><h5>Sed III (Agua = 0)</h5><p>Pierdes vida cada 8 s y bloquea toda curación.</p></div>
+    </div>
+    <h4>Calidades de agua</h4>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Calidad</th><th>Dónde se obtiene</th><th>Riesgo</th><th>Efecto</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Agua limpia</strong></td><td>Hervida en hoguera, agua purificada, lluvia</td><td><span style="color:var(--green)">0 %</span></td><td>Segura.</td></tr>
+          <tr><td><strong>Manantial</strong></td><td>Montañas o altura <code>Y ≥ nivel_mar + 40</code></td><td>2 %</td><td>Muy segura.</td></tr>
+          <tr><td><strong>Río</strong></td><td>Biomas de río</td><td>4 %</td><td>Bajo riesgo; mejor hervir.</td></tr>
+          <tr><td><strong>Estancada</strong></td><td>Resto de agua dulce</td><td>10 %</td><td>Riesgo de intoxicación y parásitos.</td></tr>
+          <tr><td><strong>Pantano</strong></td><td>Pantanos o zona tras inundación (4 días)</td><td><span style="color:var(--red)">30 %</span></td><td>Alto riesgo de parásitos e intoxicación (3,000t).</td></tr>
+          <tr><td><strong>Salada</strong></td><td>Océanos</td><td>0 % inf.</td><td><strong>Resta −6 de agua</strong> (da más sed).</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout ok">
+      <strong>Uso de la Cantimplora:</strong> Tiene <strong>4 tragos</strong> (25 agua c/u). Llénala en agua o mirando al cielo cuando llueve. <strong>Haz clic derecho con la cantimplora sobre una hoguera encendida</strong> para hervirla al instante y convertirla en Agua limpia.
+    </div>
+    <p><strong>Alternativas:</strong> Cocina una botella de agua en horno (10 s), ahumador (5 s) u hoguera (20 s) para hacer <strong>Agua purificada (+30)</strong>. También hidratan los guisos y cubo de leche (+20), manzanas/sandía/miel (medio) y bayas/zanahorias/remolacha/chorus (pequeño).</p>
+  </section>
+
+  <!-- 04: TEMPERATURA -->
+  <section class="chapter" id="s4">
+    <div class="chapter-head">
+      <h3>🌡️ Temperatura corporal, clima, mojado y forros</h3>
+      <span class="tag">modules.temperature</span>
+    </div>
+    <p class="lead">Temperatura corporal ideal: <strong>37.0 °C</strong> (rango ambiente confortable: <strong>8 °C a 28 °C</strong>). La altitud, sol/sombra, cuevas, lluvia, agua, nieve polvo, humedad, armadura y fuentes de calor modifican la sensación térmica.</p>
+    <div class="grid-2">
+      <div class="card">
+        <h5 style="color:var(--blue)">❄️ Hipotermia</h5>
+        <p><strong>Nivel I (≤35.5 °C):</strong> tiritas (gasta hambre/agotamiento 1.5/min).<br>
+        <strong>Nivel II (≤34.0 °C):</strong> lentitud y minado lento.<br>
+        <strong>Nivel III (≤32.5 °C):</strong> congelación con daño cada 10 s.<br>
+        <em>Cura:</em> hogueras (calienta 3× más rápido), cuero, forro de lana, guisos calientes (+6.0 por 180 s) y secarse.</p>
+      </div>
+      <div class="card">
+        <h5 style="color:var(--orange)">🔥 Golpe de calor (Hipertermia)</h5>
+        <p><strong>Nivel I (≥38.3 °C):</strong> sudas más agua y acumulas fatiga (1.0/min).<br>
+        <strong>Nivel II (≥39.5 °C):</strong> debilidad y náuseas.<br>
+        <strong>Nivel III (≥40.5 °C):</strong> daño cada 10 s.<br>
+        <em>Cura:</em> sombra/cuevas, agua, forro ligero, quitarse armadura metálica al sol o poción de resistencia al fuego.</p>
+      </div>
+    </div>
+    <details>
+      <summary><span>Fuentes de calor, mojado y forros de armadura</span><span class="tag">Detalles</span></summary>
+      <div class="details-body">
+        <ul>
+          <li><strong>Fuentes de calor (radio 3 bloques):</strong> <em>Débiles</em> (antorchas, faroles, velas, calabaza iluminada), <em>Medias</em> (horno, ahumador, alto horno, magma), <em>Fuertes</em> (hoguera, fuego, caldero de lava).</li>
+          <li><strong>Mojado:</strong> Nivel I (≥5 %), II (≥35 %), III (≥70 %). Enfría el cuerpo y acelera infecciones en heridas abiertas (×2 sumergido, +25 % por nivel).</li>
+          <li><strong>Forros:</strong> Combina cualquier armadura con <strong>Forro de lana</strong> (+2.5 abrigo) o <strong>Forro ligero</strong> (−1.25 calor) en mesa de crafteo.</li>
+        </ul>
+      </div>
+    </details>
+  </section>
+
+  <!-- 05: NUTRICION -->
+  <section class="chapter" id="s5">
+    <div class="chapter-head">
+      <h3>🍖 Nutrición, caducidad e intoxicación</h3>
+      <span class="tag">modules.nutrition</span>
+    </div>
+    <p class="lead">Tienes 3 reservas de nutrientes (0–100) que decaen en <strong>4 días</strong> (×1.5 más rápido con parásitos). Cocinar da <strong>1.25×</strong> nutrientes; comer crudo da <strong>0.6×</strong>. Si los tres están en <strong>≥40</strong>, estás <em>Bien alimentado</em> (curas 1.5× más rápido); si alguno llega a 0, sufres <strong>Desnutrición</strong>.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Grupo</th><th>Comidas</th><th>Rico (≥75)</th><th>Bajo (≤20)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Proteínas</strong></td><td>Carnes, pescados, guiso de conejo</td><td>+10 % daño ataque</td><td>−10 % daño, −25 % curación</td></tr>
+          <tr><td><strong>Carbohidratos</strong></td><td>Pan, patatas, galletas, tarta, miel</td><td>+15 % energía</td><td>−15 % energía, −5 % velocidad</td></tr>
+          <tr><td><strong>Fruta / Verdura</strong></td><td>Manzana, zanahoria, bayas, sandía, alga, guisos</td><td>+25 % inmunidad, +15 % curación</td><td>−20 % inmunidad</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul>
+      <li><strong>Caducidad:</strong> Carnes, pescados, sandía y bayas dulces pasan a <em>Pasado</em> y luego a <em>Podrido</em> (45 % riesgo de intoxicación).</li>
+      <li><strong>Intoxicación (I–III):</strong> 2,400 ticks/nivel (máx. 8,400t = 7 min). Produce náuseas, debilidad, hambre y vómitos. Usa <strong>Carbón activado</strong> o duerme.</li>
+      <li><strong>Riesgo crudo:</strong> Alto (pollo, carne podrida, ojo araña, pez globo, patata venenosa), Medio (vaca, cerdo, cordero, conejo, pez tropical), Bajo (bacalao, salmón).</li>
+    </ul>
+  </section>
+
+  <!-- 06: ENFERMEDADES -->
+  <section class="chapter" id="s6">
+    <div class="chapter-head">
+      <h3>🦠 Enfermedades y síntomas ficticios</h3>
+      <span class="tag">diseases · perception · motorSymptoms</span>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h5>🌡️ Fiebre (20 / 50 / 80)</h5>
+        <p><strong>Por:</strong> infección moderada/grave, parásitos III o frío estando empapado.<br><strong>Efecto:</strong> sube temp., más sed y fatiga, debilidad y mareo.<br><strong>Alivio:</strong> cura la causa + <strong>Infusión de hierbas</strong> (5 min) o analgésicos.</p>
+      </div>
+      <div class="card">
+        <h5>🪱 Parásitos (15 / 45 / 75)</h5>
+        <p><strong>Por:</strong> agua sin hervir o comida cruda/podrida. Incuban en silencio.<br><strong>Efecto:</strong> roban comida, agua y nutrientes; en III hacen daño y dan fiebre.<br><strong>Cura:</strong> <strong>Antiparasitario</strong> (no curan solos; Nv III requiere 2 dosis).</p>
+      </div>
+      <div class="card">
+        <h5>👁️ Percepción alterada (25 / 55 / 85)</h5>
+        <p><em>Síntomas ficticios:</em> sonidos falsos, ecos, sombras y mareos breves por oscuridad prolongada bajo tierra, insomnio o fiebre.<br><strong>Alivio:</strong> luz, cielo abierto, compañía, dormir o <strong>Infusión calmante</strong> (10 min).</p>
+      </div>
+      <div class="card">
+        <h5>🫨 Temblor motor (20 / 50 / 80)</h5>
+        <p><em>Síntomas ficticios + pez globo (+45):</em> manos temblorosas, peor puntería, minado/ataque lento y a veces se suelta un bloque.<br><strong>Alivio:</strong> calor, descanso o <strong>Tónico estabilizador</strong> (10 min).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07: SUENO Y GIGANTE -->
+  <section class="chapter" id="s7">
+    <div class="chapter-head">
+      <h3>👁️ Sueño, insomnio y El Gigante</h3>
+      <span class="tag">modules.sleep · giantEvent</span>
+    </div>
+    <p class="lead">Acumulas <strong>30 de fatiga al día</strong> (I: 50 · II: 70 · III: 85 con microsueños). El insomnio (20 / 50 / 80) aparece por noches sin dormir, dolor o fiebre y hace que falles al acostarte (hasta 85 %, espera 20 s). La <strong>Infusión de amapola</strong> seda 5 min para dormir garantizado.</p>
+    <div class="callout danger">
+      <strong>El Gigante (5 noches seguidas sin dormir, mín. 2.5 min despierto por noche):</strong>
+      <ul>
+        <li><strong>Atributos:</strong> <strong>300 HP</strong> (150 corazones), golpe <strong>10 HP</strong> y Slam en área <strong>8 HP</strong>.</li>
+        <li><strong>Durante el evento:</strong> rompe follaje, duplica spawns de monstruos (<strong>×2</strong>) y <strong>bloquea todas las camas</strong>.</li>
+        <li><strong>Termina cuando:</strong> lo derrotas, amanece o pasan <strong>15 minutos</strong> (cooldown de 2 noches tras aparecer).</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 08: PROGRESION + SIMULADOR -->
+  <section class="chapter" id="s8">
+    <div class="chapter-head">
+      <h3>⚡ Progresión y Simulador de 15 Habilidades (Tecla K)</h3>
+      <span class="tag">modules.progression</span>
+    </div>
+    <p class="lead">Cada categoría llega hasta <strong>Nivel 9</strong> (coste acumulado: <code>50 × nv × (nv+1)</code> XP). Cada habilidad sube hasta <strong>Rango 3</strong> (R1 en Nv1, R2 en Nv3, R3 en Nv6). ¡Prueba tu build abajo haciendo clic en los rangos!</p>
+
+    <div class="sim-panel">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
+        <div>
+          <strong>Simulador de Build</strong> · <span id="simSummary" style="color:var(--green);font-size:.9rem;">0 rangos asignados</span>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn-sm" onclick="maxAllSkills()">Maximizar todo</button>
+          <button class="btn-sm" onclick="resetSkills()">Reiniciar</button>
+        </div>
+      </div>
+      <div class="skill-sim-grid" id="skillSimGrid"></div>
+    </div>
+  </section>
+
+  <!-- 09: EQUIPO + SIMULADOR -->
+  <section class="chapter" id="s9">
+    <div class="chapter-head">
+      <h3>🛡️ Equipo, armas, herramientas y Simulador de Armadura</h3>
+      <span class="tag">modules.gear</span>
+    </div>
+
+    <div class="sim-panel">
+      <h4 style="margin-top:0">Calculadora de Armadura y Módulos (4 piezas iguales)</h4>
+      <div class="grid-3">
+        <div>
+          <label style="font-size:.82rem;color:var(--muted)">Conjunto (4 piezas)</label>
+          <select id="simArmorSet" onchange="updateGearSim()" style="width:100%;padding:8px;border-radius:8px;background:var(--bg);color:#fff;border:1px solid var(--border);margin-top:4px;">
+            <option value="explorer">Explorador (Seda de araña · Tier Medio)</option>
+            <option value="medical">Médica (Venda estéril · Tier Medio)</option>
+            <option value="hunter">Cazador (Colmillo · Tier Medio)</option>
+            <option value="expedition">Expedición (Aleación · Tier Alto)</option>
+            <option value="survivor" selected>Superviviente (Netherita+Escama · Tier Medio*)</option>
+            <option value="diamond">Diamante vanilla (Tier Medio)</option>
+            <option value="netherite">Netherita vanilla (Tier Alto)</option>
+          </select>
+        </div>
+        <div>
+          <label style="font-size:.82rem;color:var(--muted)">Forro en las 4 piezas</label>
+          <select id="simLining" onchange="updateGearSim()" style="width:100%;padding:8px;border-radius:8px;background:var(--bg);color:#fff;border:1px solid var(--border);margin-top:4px;">
+            <option value="none">Sin forro</option>
+            <option value="wool">Forro de lana (+abrigo)</option>
+            <option value="light">Forro ligero (+frescor)</option>
+          </select>
+        </div>
+        <div>
+          <label style="font-size:.82rem;color:var(--muted)">Módulos instalados (por pieza)</label>
+          <div class="chip-row" id="simModChips" style="margin:4px 0 0;gap:5px;"></div>
+        </div>
+      </div>
+      <div class="stat-bars" id="gearSimStats"></div>
+      <p id="gearSimNote" style="font-size:.84rem;color:var(--muted);margin:10px 0 0;"></p>
+    </div>
+
+    <h4>Dónde conseguir los 7 materiales especiales</h4>
+    <div class="grid-3">
+      <div class="card"><h5>Seda de araña</h5><p>Arañas (35 %, 1–2) y arañas de cueva (25 %, 1).</p></div>
+      <div class="card"><h5>Colmillo de trofeo</h5><p>Invasores especiales (100 %), Acechadores (50 %) y Variantes (35 %).</p></div>
+      <div class="card"><h5>Aleación de las pruebas</h5><p>Cofres y bóvedas de las <strong>Trial Chambers</strong>.</p></div>
+      <div class="card"><h5>Fragmento antiguo</h5><p>Cofres de <strong>Ciudades Antiguas</strong> (40 %).</p></div>
+      <div class="card"><h5>Núcleo ígneo</h5><p><strong>Bastiones</strong> (hasta 70 %) y <strong>Fortalezas</strong> (25 %).</p></div>
+      <div class="card"><h5>Escama del vacío</h5><p>Cofres de <strong>Ciudades del End</strong> (45 %).</p></div>
+    </div>
+
+    <details open>
+      <summary><span>Tabla de las 5 armaduras</span><span class="tag">Defensa y bonos</span></summary>
+      <div class="details-body table-wrap" style="margin:0;border:none;">
+        <table>
+          <thead><tr><th>Set</th><th>Defensa (B/G/P/C)</th><th>Dureza / Empuje</th><th>Dur.</th><th>Reparación</th><th>Bono por pieza</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Explorador</strong></td><td>1 / 4 / 5 / 2 (12)</td><td>0 / 0</td><td>14×</td><td>Seda</td><td>+3 % vel., −10 % caída, +1.5 abrigo, −1.0 calor</td></tr>
+            <tr><td><strong>Médica</strong></td><td>1 / 3 / 4 / 1 (9)</td><td>0 / 0</td><td>13×</td><td>Lana</td><td>−8 % infección/enf., +8 % curación, +0.75 abrigo</td></tr>
+            <tr><td><strong>Cazador</strong></td><td>2 / 5 / 6 / 2 (15)</td><td>0.5 / 0</td><td>20×</td><td>Colmillo</td><td>+5 % daño hostiles (+8 % especiales), +6 % sigilo</td></tr>
+            <tr><td><strong>Expedición</strong></td><td>3 / 6 / 7 / 3 (19)</td><td>1.5 / 0</td><td>28×</td><td>Aleación / Ling. meteórico</td><td>−8 % explosiones, −5 % caída, +1.0 abrigo, −0.5 calor</td></tr>
+            <tr><td><strong>Superviviente</strong></td><td>3 / 7 / 9 / 3 (22)</td><td>3.5 / 0.15</td><td>42×</td><td>Escama / Ling. meteórico</td><td>Ignífuga, −8 % fuego, −10 % frío, +2.5 abrigo, −2.0 calor</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+
+    <details>
+      <summary><span>Tabla de armas (8) y herramientas especiales (6)</span><span class="tag">Combate y utilidad</span></summary>
+      <div class="details-body table-wrap" style="margin:0;border:none;">
+        <table>
+          <thead><tr><th>Objeto</th><th>Stats</th><th>Efecto especial</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Daga</strong></td><td>3.5 daño · 2.8 vel · −0.5 alc</td><td>Golpes muy rápidos de cerca.</td></tr>
+            <tr><td><strong>Machete de cazador</strong></td><td>5.5 daño · 1.8 vel</td><td>+60 % daño a arañas y artrópodos.</td></tr>
+            <tr><td><strong>Hoja consagrada</strong></td><td>6.0 daño · 1.6 vel · 800 dur</td><td>+60 % daño a no-muertos (ench. 22, repara oro).</td></tr>
+            <tr><td><strong>Martillo de guerra</strong></td><td>10.0 daño · 0.7 vel · +1.0 KB</td><td>Gran daño y retroceso brutal.</td></tr>
+            <tr><td><strong>Mandoble</strong></td><td>11.0 daño · 0.9 vel · +0.75 alc</td><td>Tier Aleación (2,400 dur.), máximo alcance y golpe.</td></tr>
+            <tr><td><strong>Arco corto</strong></td><td>Tensado 1.6× · Vel 0.85× · Daño 0.8×</td><td>Disparo rápido (300 dur., repara seda).</td></tr>
+            <tr><td><strong>Arco largo</strong></td><td>Tensado 0.7× · Vel 1.3× · Daño 1.25×</td><td>Francotirador (500 dur., repara colmillo).</td></tr>
+            <tr><td><strong>Ballesta pesada</strong></td><td>Vel 1.2× · Daño 1.6× · Disp. 0.5×</td><td>Máxima precisión y +60 % daño; desgaste 2× (700 dur.).</td></tr>
+            <tr><td><strong>Herramientas de aleación</strong></td><td>2,400 dur · Vel 8.5 · Ench 14</td><td>Pico, Hacha y Pala casi como netherita y ultraduraderos.</td></tr>
+            <tr><td><strong>Hacha de leñador</strong></td><td>500 dur · Minado −35 %</td><td>Tala hasta 64 troncos conectados (agachado = 1).</td></tr>
+            <tr><td><strong>Martillo de minero</strong></td><td>600 dur · Minado −50 %</td><td>Pica 3×3 de piedra (agachado = 1).</td></tr>
+            <tr><td><strong>Kit de mantenimiento</strong></td><td>Stack 16 · Cooldown 2 s</td><td>Repara 30 % del objeto que tengas en la otra mano.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <!-- 10: IA MOBS -->
+  <section class="chapter" id="s10">
+    <div class="chapter-head">
+      <h3>🕷️ IA de mobs, 7 variantes, asedios y arañas</h3>
+      <span class="tag">modules.mobAI · spiders · mobsLeaveBoats</span>
+    </div>
+    <ul>
+      <li><strong>Sentidos y persecución:</strong> Detectan ruido (agacharte da sigilo), algunos huelen o ven en oscuridad, persiguen hasta <strong>10 s</strong> tras perderte de vista y <strong>escapan de barcas</strong> en 1.5 s. De noche ganan +25 % daño, +10 % velocidad y +50 % rango.</li>
+      <li><strong>Asedios a refugios (24 bloques):</strong> Desde Amenaza ≥1, rompen bloques <em>Frágiles</em> (puertas madera, cristal, vallas, hojas), <em>Madera</em> (tablones, troncos, lana) y <em>Mampostería</em> (adoquín, tierra, grava, arena, terracota). Usa piedra cocida, ladrillos de piedra o <strong>Ladrillos reforzados</strong>.</li>
+      <li><strong>Arañas:</strong> Normales (20 HP, 3 daño, <strong>Veneno</strong> 6 s). De cueva (16 HP, 3 daño, <strong>Wither</strong> 6 s; salen en cuevas 35 % y mineshafts 100 %).</li>
+    </ul>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Variante (25 % prob.)</th><th>Grupo</th><th>Cambio exacto</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Corredor</strong> (<code>RUNNER</code>)</td><td>No-muertos</td><td>+35 % vel., −35 % vida, escala 0.92×</td></tr>
+          <tr><td><strong>Brutal</strong> (<code>BRUTISH</code>)</td><td>No-muertos</td><td>−15 % vel., +60 % vida, escala 1.15×, +0.5 KB</td></tr>
+          <tr><td><strong>Aullador</strong> (<code>HOWLER</code>)</td><td>No-muertos</td><td>−15 % vida, +25 % seguimiento; alerta en 24 blq c/30 s</td></tr>
+          <tr><td><strong>Tirador</strong> (<code>MARKSMAN</code>)</td><td>Arqueros</td><td>−5 % vel., −20 % vida, +60 % seguimiento</td></tr>
+          <tr><td><strong>Hostigador</strong> (<code>SKIRMISHER</code>)</td><td>Arqueros</td><td>+25 % vel., −15 % vida, escala 0.95×</td></tr>
+          <tr><td><strong>Tejedora</strong> (<code>WEAVER</code>)</td><td>Arañas</td><td>−10 % vel., +10 % vida, teje telarañas temp. (30 s)</td></tr>
+          <tr><td><strong>Sigiloso</strong> (<code>CREEPING</code>)</td><td>Creepers</td><td>−10 % vel., escala 0.95×</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 11: AMENAZA Y TRIAL -->
+  <section class="chapter" id="s11">
+    <div class="chapter-head">
+      <h3>📈 Amenaza dinámica y Trial Chambers</h3>
+      <span class="tag">dynamicDifficulty · trialChambers</span>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h5>Etapas de Amenaza (0 → 5)</h5>
+        <p><strong>0 (días 0–2):</strong> Aprendizaje (sin asedios ni invasiones).<br>
+        <strong>1–5:</strong> Suben cada 5 días + hitos de progreso. Desbloquean asedios (≥1), invasiones (≥2), brutos/zapadores/caudillos y dan <strong>+10 % XP por etapa</strong>.</p>
+      </div>
+      <div class="card">
+        <h5>Trial Chambers</h5>
+        <p>Spawners con +75 % mobs totales, +50 % simultáneos (máx. 10), intervalo ×0.7, acompañantes (25 %), armadura (30 %) y enemigos <strong>de Élite</strong> (8 % / 25 % ominoso, +100 % HP). Sueltan suministros médicos y 4 piezas épicas del <em>Desafío</em>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12: EVENTOS E INVASIONES -->
+  <section class="chapter" id="s12">
+    <div class="chapter-head">
+      <h3>🌑 Eventos mundiales e invasiones</h3>
+      <span class="tag">modules.worldEvents</span>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h5>5 Noches Especiales (con presagio)</h5>
+        <p><strong>Sangre</strong> (spawns y rabia) · <strong>Niebla</strong> (visibilidad mínima) · <strong>Cacería</strong> (te huelen + <em>Acechadores</em>) · <strong>Silencio</strong> (sigilo) · <strong>Tormenta</strong> (rayos, frío y furia).</p>
+      </div>
+      <div class="card">
+        <h5>8 Eventos Ambientales</h5>
+        <p><strong>Temporal</strong> · <strong>Tormenta eléctrica</strong> · <strong>Ola de frío</strong> · <strong>Sequía</strong> · <strong>Desplome térmico</strong> · <strong>Golpe de calor</strong> · <strong>Plaga de no muertos</strong> (no arden al sol, infectan ×1.5) · <strong>Gases subterráneos</strong>.</p>
+      </div>
+    </div>
+    <div class="callout">
+      <strong>Invasiones nocturnas (desde día 7, Amenaza ≥2):</strong> Llegan en 3 niveles (Incursión 3 oleadas, Asalto 4, Asedio 5) con <strong>Brutos</strong>, <strong>Zapadores</strong> y <strong>Caudillo</strong> final. Si sobrevives hasta repeler la horda antes del alba, recibes oro, diamantes, medicina, esmeraldas/manzanas doradas y XP.
+    </div>
+  </section>
+
+  <!-- 13: DESASTRES -->
+  <section class="chapter" id="s13">
+    <div class="chapter-head">
+      <h3>🌋 Desastres naturales (9 catástrofes)</h3>
+      <span class="tag">disasters.enabled (desde día 6)</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Desastre</th><th>Etapa</th><th>Qué ocurre y qué deja</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Terremoto</strong></td><td>1</td><td>Derrumbes sin soportes (troncos/vallas/muros), grietas con minerales; 30 % chance de tsunami después.</td></tr>
+          <tr><td><strong>Incendio forestal</strong></td><td>1</td><td>Fuegos empujados por el viento + humo asfixiante (la lluvia lo frena).</td></tr>
+          <tr><td><strong>Sequía</strong></td><td>1</td><td>Calor extremo, más sed y evaporación de charcas.</td></tr>
+          <tr><td><strong>Ventisca</strong></td><td>1</td><td>Frío severo, niebla blanca y hasta 6–8 capas de nieve.</td></tr>
+          <tr><td><strong>Inundación</strong></td><td>1</td><td>Sube el agua en zonas bajas y contamina el agua <strong>4 días</strong> (calidad Pantano).</td></tr>
+          <tr><td><strong>Meteorito</strong></td><td>2</td><td>Cráter ardiente con bloques de <strong>Meteorito</strong> → fragmentos → <strong>Lingote meteórico</strong>.</td></tr>
+          <tr><td><strong>Tornado</strong></td><td>2</td><td>Succiona entidades y bloques; refugio de piedra protege.</td></tr>
+          <tr><td><strong>Tsunami</strong></td><td>3</td><td>Requiere costa cercana: ola gigante tierra adentro.</td></tr>
+          <tr><td><strong>Volcán</strong></td><td>3</td><td>Requiere montaña alta: ceniza, lava, gases (mitigables con <code>mod_filter</code>) y <strong>Azufre</strong> (→ pólvora).</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 14: MUNDO E INTEGRACION -->
+  <section class="chapter" id="s14">
+    <div class="chapter-head">
+      <h3>🧱 Reglas del mundo e interconexiones</h3>
+      <span class="tag">World &amp; Integration</span>
+    </div>
+    <ul>
+      <li><strong>Oro solo en Badlands:</strong> En chunks nuevos del Overworld, el oro natural solo aparece en Badlands.</li>
+      <li><strong>Flechas rompen cristal:</strong> Cristales enteros (vel. ≥1.2) y paneles (vel. ≥0.5) se rompen al impacto.</li>
+      <li><strong>Deterioro de bloques:</strong> Estructuras nacen 30 % deterioradas; la intemperie y humedad (×3) degradan ladrillos → agrietados → musgosos → adoquín → grava.</li>
+      <li><strong>Interconexiones:</strong> Heridas/enfermedades cansan más; los enfermos tosen alertando mobs; la armadura metálica hace ruido (+12 %/pieza); la plaga aumenta infecciones (×1.5); estar mojado duplica riesgo de infección.</li>
+    </ul>
+  </section>
+
+  <!-- 15: RECETAS -->
+  <section class="chapter" id="s15">
+    <div class="chapter-head">
+      <h3>🔨 Recetario interactivo completo (69 recetas)</h3>
+      <span class="tag">Haz clic en una receta para ver detalle</span>
+    </div>
+    <div class="chip-row" id="recipeFilters">
+      <button class="chip-btn active" data-cat="ALL">Todas (69)</button>
+      <button class="chip-btn" data-cat="Médico">Médico</button>
+      <button class="chip-btn" data-cat="Supervivencia">Supervivencia</button>
+      <button class="chip-btn" data-cat="Armaduras">Armaduras</button>
+      <button class="chip-btn" data-cat="Armas y Herramientas">Armas y Herramientas</button>
+      <button class="chip-btn" data-cat="Módulos">Módulos</button>
+      <button class="chip-btn" data-cat="Materiales y Bloques">Materiales y Bloques</button>
+    </div>
+    <div class="recipes-grid" id="recipesGrid"></div>
+  </section>
+
+  <!-- 16: COMANDOS Y CONFIG -->
+  <section class="chapter" id="s16">
+    <div class="chapter-head">
+      <h3>⚙️ Comandos (/uhc) y Configuración (290 opciones)</h3>
+      <span class="tag">server.json &amp; client.json</span>
+    </div>
+    <details open>
+      <summary><span>Todos los comandos /uhc</span><span class="tag">17 grupos</span></summary>
+      <div class="details-body table-wrap" style="margin:0;border:none;">
+        <table>
+          <thead><tr><th>Comando</th><th>Rol</th><th>Descripción</th></tr></thead>
+          <tbody>
+            <tr><td><code>/uhc status [jugador]</code></td><td>Todos / OP</td><td>Agua, temp., fatiga, sangrado, noches sin dormir, puntos y estados.</td></tr>
+            <tr><td><code>/uhc climate [jugador]</code></td><td>Todos / OP</td><td>Temp. ambiente, calor, abrigo, humedad, corporal y calidad de agua.</td></tr>
+            <tr><td><code>/uhc diseases [all] [jugador]</code></td><td>Todos / OP</td><td>Enfermedades activas o guía completa.</td></tr>
+            <tr><td><code>/uhc sleep [jugador]</code></td><td>Todos / OP</td><td>Cansancio, insomnio, probabilidad de fallo y estado del Gigante.</td></tr>
+            <tr><td><code>/uhc skills [unlock &lt;id&gt; | xp ...]</code></td><td>Todos / OP</td><td>Ver habilidades, desbloquear o dar XP por categoría.</td></tr>
+            <tr><td><code>/uhc set &lt;stat&gt; &lt;val&gt; [objetivo]</code></td><td>OP</td><td>Ajustar <code>hydration, temperature, fatigue, bleeding, nights_awake, insomnia, survival_points, wetness, fever, parasites, perception, tremor, nutrients</code>.</td></tr>
+            <tr><td><code>/uhc injure &lt;tipo|heal_all&gt;</code></td><td>OP</td><td>Aplicar lesión/enfermedad o curar todo (<code>heal_all</code>).</td></tr>
+            <tr><td><code>/uhc giant start|stop [jugador]</code></td><td>OP</td><td>Iniciar o detener el evento de El Gigante.</td></tr>
+            <tr><td><code>/uhc threat [auto|set &lt;0-5&gt;]</code></td><td>Todos / OP</td><td>Ver o forzar la etapa de amenaza.</td></tr>
+            <tr><td><code>/uhc event status|start|plan|stop</code></td><td>Todos / OP</td><td>Controlar noches especiales y eventos ambientales.</td></tr>
+            <tr><td><code>/uhc invasion status|next|start|plan|stop</code></td><td>Todos / OP</td><td>Controlar invasiones (nivel 1–3).</td></tr>
+            <tr><td><code>/uhc disaster status|history|start|warn|stop</code></td><td>Todos / OP</td><td>Historial y control de los 9 desastres.</td></tr>
+            <tr><td><code>/uhc config get|list|set|preset</code></td><td>Todos / OP</td><td>Leer, editar <code>server.json</code> o aplicar preset.</td></tr>
+            <tr><td><code>/uhc modules</code> / <code>reload</code> / <code>perf</code></td><td>Todos / OP</td><td>Módulos activos, recargar JSON o ver rendimiento.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+    <div id="configContainer"></div>
+  </section>
+
+  <div class="pager" id="chapterPager">
+    <button id="btnPrev" onclick="stepChapter(-1)">← Anterior</button>
+    <span id="pagerLabel" style="color:var(--muted);font-size:.86rem;"></span>
+    <button id="btnNext" onclick="stepChapter(1)">Siguiente →</button>
+  </div>
+</main>
+
+<!-- Modal detalle receta -->
+<div class="modal-backdrop" id="recipeModal" onclick="if(event.target===this) closeModal()">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="modalTitle" style="margin:0;font-size:1.15rem;"></h3>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+const RECIPES = [{"id": "activated_charcoal", "type": "minecraft:crafting_shapeless", "cat": "Médico", "desc": "Absorbe lo que te sentó mal: acorta mucho la intoxicación.", "result": "Carbón activado", "count": 2, "ingredients": [{"name": "Carbón vegetal", "count": 2}, {"name": "Polvo de hueso", "count": 1}]}, {"id": "alloy_axe", "type": "minecraft:crafting_shaped", "cat": "Armas y Herramientas", "desc": "", "result": "Hacha de aleación", "count": 1, "pattern": ["AI", "A#", " #"], "key": {"#": "Palo", "A": "Aleación de las pruebas", "I": "Lingote de hierro"}}, {"id": "alloy_pickaxe", "type": "minecraft:crafting_shaped", "cat": "Armas y Herramientas", "desc": "Casi como la netherita y mucho más duradera", "result": "Pico de aleación", "count": 1, "pattern": ["AIA", " # ", " # "], "key": {"#": "Palo", "A": "Aleación de las pruebas", "I": "Lingote de hierro"}}, {"id": "alloy_shovel", "type": "minecraft:crafting_shaped", "cat": "Armas y Herramientas", "desc": "", "result": "Pala de aleación", "count": 1, "pattern": ["A", "#", "#"], "key": {"#": "Palo", "A": "Aleación de las pruebas"}}, {"id": "antibiotics", "type": "minecraft:crafting_shapeless", "cat": "Médico", "desc": "Combaten una infección. Las graves pueden necesitar dos dosis.", "result": "Antibióticos", "count": 1, "ingredients": [{"name": "Frasco de cristal", "count": 1}, {"name": "Champiñón marrón", "count": 1}, {"name": "Champiñón rojo", "count": 1}, {"name": "Rodaja de sandía reluciente", "count": 1}]}, {"id": "antiparasitic", "type": "minecraft:crafting_shapeless", "cat": "Médico", "desc": "Expulsa los parásitos. Si están muy avanzados harán falta dos dosis.", "result": "Antiparasitario", "count": 2, "ingredients": [{"name": "Semillas de calabaza", "count": 3}, {"name": "Alga seca", "count": 1}, {"name": "Carbón activado", "count": 1}]}, {"id": "antiseptic", "type": "minecraft:crafting_shapeless", "cat": "Médico", "desc": "Desinfecta heridas y vendajes sucios. Puede frenar una infección leve.", "result": "Antiséptico", "count": 1, "ingredients": [{"name": "Frasco de cristal", "count": 1}, {"name": "Ojo de araña fermentado", "count": 1}, {"name": "Azúcar", "count": 1}]}, {"id": "armor_lining", "type": "ultrahardcore:armor_lining", "cat": "Supervivencia", "desc": "Añade aislamiento térmico (+2.5 abrigo con lana, −1.25 calor con ligero).", "result": "Armadura forrada (Lana o Ligero)", "count": 1, "special": "Cualquier pieza de armadura + Forro de lana o Forro ligero en mesa de crafteo."}, {"id": "bandage", "type": "minecraft:crafting_shapeless", "cat": "Médico", "desc": "Reduce el sangrado, cierra una herida y ayuda a recuperar algo de vida.", "result": "Venda", "count": 2, "ingredients": [{"name": "Trapo", "count": 2}, {"name": "Papel", "count": 1}]}, {"id": "calming_tea", "type": "minecraft:crafting_shapeless", "cat": "Médico", "desc": "Alivia las alteraciones perceptivas durante 10 minutos.", "result": "Infusión calmante", "count": 1, "ingredients": [{"name": "Agua purificada", "count": 1}, {"name": "Margarita", "count": 1}, {"name": "Azúcar", "count": 1}]}, {"id": "canteen", "type": "minecraft:crafting_shaped", "cat": "Supervivencia", "desc": "Llénala en un río o bajo la lluvia mirando al cielo. Úsala sobre una hoguera encendida para hervir el agua.", "result": "Cantimplora", "count": 1, "pattern": [" S ", "L L", " L "], "key": {"S": "Hilo", "L": "Cuero"}}, {"id": "dagger", "type": "minecraft:crafting_shaped", "cat": "Armas y Herramientas", "desc": "Ligera: golpes muy rápidos pero flojos y de poco alcance", "result": "Daga", "count": 1, "pattern": ["I", "#"], "key": {"#": "Palo", "I": "Lingote de hierro"}}, {"id": "expedition_boots", "type": "minecraft:crafting_shaped", "cat": "Armaduras", "desc": "Expedición: −8 % de daño por explosión y −5 % por caída por pieza; algo de abrigo", "result": "Botas de expedición", "count": 1, "pattern": ["Y Y", "X X"], "key": {"X": "Lingote de hierro", "Y": "Aleación de las pruebas"}}, {"id": "expedition_chestplate", "type": "minecraft:crafting_shaped", "cat": "Armaduras", "desc": "Expedición: −8 % de daño por explosión y −5 % por caída por pieza; algo de abrigo", "result": "Peto de expedición", "count": 1, "pattern": ["X X", "XYX", "XXX"], "key": {"X": "Lingote de hierro", "Y": "Aleación de las pruebas"}}, {"id": "expedition_helmet", "type": "minecraft:crafting_shaped", "cat": "Armaduras", "desc": "Expedición: −8 % de daño por explosión y −5 % por caída por pieza; algo de abrigo", "result": "Casco de expedición", "count": 1, "pattern": ["XYX", "X X"], "key": {"X": "Lingote de hierro", "Y": "Aleación de las pruebas"}}, {"id": "expedition_leggings", "type": "minecraft:crafting_shaped", "cat": "Armaduras", "desc": "Expedición: −8 % de daño por explosión y −5 % por caída por pieza; algo de abrigo", "result": "Grebas de expedición", "count": 1, "pattern": ["XYX", "X X", "X X"], "key": {"X": "Lingote de hierro", "Y": "Aleación de las pruebas"}}, {"id": "explorer_boots", "type": "minecraft:crafting_shaped", "cat": "Armaduras", "desc": "Explorador: +3 % de velocidad, −10 % de daño por caída, abrigo y frescor por pieza", "result": "Botas de explorador", "count": 1, "pattern": ["Y Y", "X X"], "key": {"X": "Cuero", "Y": "Seda de araña"}}, {"id": "explorer_chestplate", "type": "minecraft:crafting_shaped", "cat": "Armaduras", "desc": "Explorador: +3 % de velocidad, −10 % de daño por caída, abrigo y frescor por pieza", "result": "Peto de explorador", "count": 1, "pattern": ["X X", "XYX", "XXX"], "key": {"X": "Cuero", "Y": "Seda de araña"}}, {"id": "explorer_helmet", "type": "minecraft:crafting_shaped", "cat": "Armaduras", "desc": "Explorador: +3 % de velocidad, −10 % de daño por caída, abrigo y frescor por pieza", "result": "Casco de explorador", "count": 1, "pattern": ["XYX", "X X"], "key": {"X": "Cuero", "Y": "Seda de araña"}}, {"id": "explorer_leggings", "type": "minecraft:crafting_shaped", "cat": "Armaduras", "desc": "Explorador: +3 % de velocidad, −10 % de daño por caída, abrigo y frescor por pieza", "result": "Grebas de explorador", "count": 1, "pattern": ["XYX", "X X", "X X"], "key": {"X": "Cuero", "Y": "Seda de araña"}}, {"id": "felling_axe", "type": "minecraft:crafting_shaped", "cat": "Armas y Herramientas", "desc": "Tala el árbol entero (agáchate para romper un solo tronco)", "result": "Hacha de leñador", "count": 1, "pattern": ["BI", "B#", " #"], "key": {"#": "Palo", "B": "Bloque de hierro", "I": "Lingote de hierro"}}, {"id": "greatsword", "type": "minecraft:crafting_shaped", "cat": "Armas y Herramientas", "desc": "Pesada: el golpe más fuerte y más alcance, lenta", "result": "Mandoble", "count": 1, "pattern": [" A ", " A ", "I#I"], "key": {"#": "Palo", "A": "Aleación de las pruebas", "I": "Lingote de hierro"}}, {"id": "gunpowder_from_sulfur", "type": "minecraft:crafting_shapeless", "cat": "Materiales y Bloques", "desc": "", "result": "Pólvora", "count": 3, "ingredients": [{"name": "Azufre", "count": 2}, {"name": "Carbón vegetal", "count": 1}]}, {"id": "heavy_crossbow", "type": "minecraft:crafting_shaped", "cat": "Armas y Herramientas", "desc": "+60 % de daño, más alcance y precisión; se desgasta el doble", "result": "Ballesta pesada", "count": 1, "pattern": ["IAI", "X$X", " I "], "key": {"$": "Gancho de cable trampa", "A": "Aleación de las pruebas", "I": "Lingote de hierro", "X": "Hilo"}}, {"id": "herbal_poultice", "type": "minecraft:crafting_shapeless", "cat": "Médico", "desc": "Remedio sencillo: recupera algo de vida poco a poco y limpia un poco las heridas.", "result": "Cataplasma de hierbas", "count": 1, "ingredients": [{"name": "Trapo", "count": 1}, {"name": "Flor pequeña", "count": 1}, {"name": "Hojas (cualquiera)", "count": 1}]}, {"id": "herbal_tea", "type": "minecraft:crafting_shapeless", "cat": "Médico", "desc": "Baja la fiebre y la controla unos minutos. Hidrata un poco.", "result": "Infusión de hierbas", "count": 1, "ingredients": [{"name": "Agua purificada", "count": 1}, {"name": "Helecho", "count": 1}, {"name": "Diente de león", "count": 1}]}, {"id": "hunter_boots", "type": "minecraft:crafting_shaped", "cat": "Armaduras", "desc": "Cazador: +5 % de daño a hostiles (+8 % a especiales) y más sigilo por pieza", "result": "Botas de cazador", "count": 1, "pattern": ["Y Y", "X X"], "key": {"X": "Lingote de hierro", "Y": "Colmillo de trofeo"}}, {"id": "hunter_chestplate", "type": "minecraft:crafting_shaped", "cat": "Armaduras", "desc": "Cazador: +5 % de daño a hostiles (+8 % a especiales) y más sigilo por pieza", "result": "Peto de cazador", "count": 1, "pattern": ["X X", "XYX", "XXX"], "key": {"X": "Lingote de hierro", "Y": "Colmillo de trofeo"}}, {"id": "hunter_helmet", "type": "minecraft:crafting_shaped", "cat": "Armaduras", "desc": "Cazador: +5 % de daño a hostiles (+8 % a especiales) y más sigilo por pieza", "result": "Casco de cazador", "count": 1, "pattern": ["XYX", "X X"], "key": {"X": "Lingote de hierro", "Y": "Colmillo de trofeo"}}, {"id": "hunter_leggings", "type": "minecraft:crafting_shaped", "cat": "Armaduras", "desc": "Cazador: +5 % de daño a hostiles (+8 % a especiales) y más sigilo por pieza", "result": "Grebas de cazador", "count": 1, "pattern": ["XYX", "X X", "X X"], "key": {"X": "Lingote de hierro", "Y": "Colmillo de trofeo"}}, {"id": "hunter_machete", "type": "minecraft:crafting_shaped", "cat": "Armaduras", "desc": "+60 % de daño contra arañas y otros artrópodos", "result": "Machete de cazador", "count": 1, "pattern": [" I", "FI", "# "], "key": {"#": "Palo", "F": "Colmillo de trofeo", "I": "Lingote de hierro"}}, {"id": "install_modification", "type": "ultrahardcore:modification", "cat": "Módulos", "desc": "Instala hasta 1 / 2 / 3 mejoras según el tier del objeto (Bajo / Medio / Alto).", "result": "Objeto modificado", "count": 1, "special": "Armadura, arma o herramienta compatible + Módulo de modificación en mesa de crafteo."}, {"id": "light_lining", "type": "minecraft:crafting_shapeless", "cat": "Supervivencia", "desc": "Forro ligero: más fresca con calor", "result": "Forro ligero", "count": 1, "ingredients": [{"name": "Alfombra de lana", "count": 1}, {"name": "Hilo", "count": 3}]}, {"id": "longbow", "type": "minecraft:crafting_shaped", "cat": "Armas y Herramientas", "desc": "Lento de tensar; flechas más lejanas y dañinas", "result": "Arco largo", "count": 1, "pattern": ["##X", "F X", "##X"], "key": {"#": "Palo", "F": "Colmillo de trofeo", "X": "Hilo"}}, {"id": "maintenance_kit", "type": "minecraft:crafting_shapeless", "cat": "Armas y Herramientas", "desc": "Úsalo con lo desgastado en la otra mano: repara un 30 %", "result": "Kit de mantenimiento", "count": 2, "ingredients": [{"name": "Lingote de hierro", "count": 1}, {"name": "Cuero", "count": 1}, {"name": "Hilo", "count": 1}, {"name": "Pedernal", "count": 1}]}, {"id": "medical_boots", "type": "minecraft:crafting_shaped", "cat": "Armaduras", "desc": "Médica: −8 % de infecciones y enfermedades y +8 % de curación por pieza", "result": "Botas médicas", "count": 1, "pattern": ["Y Y", "X X"], "key": {"X": "Lana (cualquiera)", "Y": "Venda estéril"}}, {"id": "medical_chestplate", "type": "minecraft:crafting_shaped", "cat": "Armaduras", "desc": "Médica: −8 % de infecciones y enfermedades y +8 % de curación por pieza", "result": "Peto médico", "count": 1, "pattern": ["X X", "XYX", "XXX"], "key": {"X": "Lana (cualquiera)", "Y": "Venda estéril"}}, {"id": "medical_guide", "type": "minecraft:crafting_shapeless", "cat": "Médico", "desc": "Médica: −8 % de infecciones y enfermedades y +8 % de curación por pieza", "result": "Guía médica", "count": 1, "ingredients": [{"name": "Libro", "count": 1}, {"name": "Trapo", "count": 1}, {"name": "Polvo de hueso", "count": 1}]}, {"id": "medical_helmet", "type": "minecraft:crafting_shaped", "cat": "Armaduras", "desc": "Médica: −8 % de infecciones y enfermedades y +8 % de curación por pieza", "result": "Casco médico", "count": 1, "pattern": ["XYX", "X X"], "key": {"X": "Lana (cualquiera)", "Y": "Venda estéril"}}, {"id": "medical_leggings", "type": "minecraft:crafting_shaped", "cat": "Armaduras", "desc": "Médica: −8 % de infecciones y enfermedades y +8 % de curación por pieza", "result": "Grebas médicas", "count": 1, "pattern": ["XYX", "X X", "X X"], "key": {"X": "Lana (cualquiera)", "Y": "Venda estéril"}}, {"id": "medkit", "type": "minecraft:crafting_shapeless", "cat": "Médico", "desc": "Detiene toda hemorragia, cierra y desinfecta las heridas y recupera bastante vida.", "result": "Botiquín", "count": 1, "ingredients": [{"name": "Cuero", "count": 1}, {"name": "Venda estéril", "count": 2}, {"name": "Antiséptico", "count": 1}, {"name": "Analgésicos", "count": 1}, {"name": "Férula", "count": 1}]}, {"id": "meteoric_ingot", "type": "minecraft:crafting_shapeless", "cat": "Materiales y Bloques", "desc": "", "result": "Lingote meteórico", "count": 1, "ingredients": [{"name": "Fragmento de meteorito", "count": 4}, {"name": "Lingote de hierro", "count": 1}]}, {"id": "mining_hammer", "type": "minecraft:crafting_shaped", "cat": "Armas y Herramientas", "desc": "Rompe 3x3 de piedra, más despacio (agáchate para uno solo)", "result": "Martillo de minero", "count": 1, "pattern": ["BBB", " # ", " # "], "key": {"#": "Palo", "B": "Bloque de hierro"}}, {"id": "mod_antiseptic", "type": "minecraft:crafting_shapeless", "cat": "Módulos", "desc": "Armadura: −5 % de riesgo de infección y enfermedad por pieza", "result": "Módulo: tratamiento antiséptico", "count": 1, "ingredients": [{"name": "Venda estéril", "count": 1}, {"name": "Carbón activado", "count": 1}, {"name": "Panal", "count": 1}]}, {"id": "mod_combat", "type": "minecraft:crafting_shapeless", "cat": "Módulos", "desc": "Arma cuerpo a cuerpo: +1,5 de daño. Armadura: +1 de dureza", "result": "Módulo: combate", "count": 1, "ingredients": [{"name": "Colmillo de trofeo", "count": 1}, {"name": "Pedernal", "count": 2}, {"name": "Lingote de hierro", "count": 1}]}, {"id": "mod_filter", "type": "minecraft:crafting_shapeless", "cat": "Módulos", "desc": "Armadura: −12 % de duración de los efectos perjudiciales por pieza (máximo −40 %) y −35 % del daño del humo y los gases volcánicos por pieza", "result": "Módulo: filtro de efectos", "count": 1, "ingredients": [{"name": "Carbón activado", "count": 2}, {"name": "Panel de cristal", "count": 1}, {"name": "Lingote de hierro", "count": 1}]}, {"id": "mod_mobility", "type": "minecraft:crafting_shapeless", "cat": "Módulos", "desc": "Armadura: +3 % de velocidad (máximo 15 % en total) y −6 % de daño por caída por pieza", "result": "Módulo: muelles", "count": 1, "ingredients": [{"name": "Pluma", "count": 2}, {"name": "Bola de slime", "count": 1}, {"name": "Seda de araña", "count": 1}]}, {"id": "mod_reinforced", "type": "minecraft:crafting_shapeless", "cat": "Módulos", "desc": "Cualquier objeto: +50 % de durabilidad máxima", "result": "Módulo: refuerzo", "count": 1, "ingredients": [{"name": "Aleación de las pruebas", "count": 1}, {"name": "Lingote de hierro", "count": 2}, {"name": "Cuero", "count": 1}]}, {"id": "mod_thermal", "type": "minecraft:crafting_shapeless", "cat": "Módulos", "desc": "Armadura: abriga y protege del calor", "result": "Módulo: protección térmica", "count": 1, "ingredients": [{"name": "Lana (cualquiera)", "count": 2}, {"name": "Crema de magma", "count": 1}, {"name": "Seda de araña", "count": 1}]}, {"id": "painkillers", "type": "minecraft:crafting_shapeless", "cat": "Médico", "desc": "Durante 5 min reducen el dolor y la cojera. No curan nada.", "result": "Analgésicos", "count": 2, "ingredients": [{"name": "Papel", "count": 1}, {"name": "Bayas luminosas", "count": 1}, {"name": "Polvo de hueso", "count": 1}]}, {"id": "purified_water_campfire_cooking", "type": "minecraft:campfire_cooking", "cat": "Supervivencia", "desc": "Hidrata +30 puntos y es 100 % segura (0 % riesgo de infección o parásitos).", "result": "Agua purificada", "count": 1, "ingredient": "Botella con agua (minecraft:potion)", "ticks": 400, "xp": 0.05}, {"id": "purified_water_smelting", "type": "minecraft:smelting", "cat": "Supervivencia", "desc": "Hidrata +30 puntos y es 100 % segura (0 % riesgo de infección o parásitos).", "result": "Agua purificada", "count": 1, "ingredient": "Botella con agua (minecraft:potion)", "ticks": 200, "xp": 0.05}, {"id": "purified_water_smoking", "type": "minecraft:smoking", "cat": "Supervivencia", "desc": "Hidrata +30 puntos y es 100 % segura (0 % riesgo de infección o parásitos).", "result": "Agua purificada", "count": 1, "ingredient": "Botella con agua (minecraft:potion)", "ticks": 100, "xp": 0.05}, {"id": "rag_from_string", "type": "minecraft:crafting_shapeless", "cat": "Médico", "desc": "Frena una hemorragia y tapa una herida. Sin desinfectar: puede infectarse.", "result": "Trapo", "count": 1, "ingredients": [{"name": "Hilo", "count": 3}]}, {"id": "rag_from_wool", "type": "minecraft:crafting_shapeless", "cat": "Médico", "desc": "Frena una hemorragia y tapa una herida. Sin desinfectar: puede infectarse.", "result": "Trapo", "count": 3, "ingredients": [{"name": "Lana (cualquiera)", "count": 1}]}, {"id": "reinforced_bricks", "type": "minecraft:crafting_shaped", "cat": "Materiales y Bloques", "desc": "", "result": "Ladrillos reforzados", "count": 5, "pattern": ["SIS", "ISI", "SIS"], "key": {"S": "Ladrillos de piedra", "I": "Lingote de hierro"}}, {"id": "sanctified_blade", "type": "minecraft:crafting_shaped", "cat": "Armas y Herramientas", "desc": "+60 % de daño contra no muertos", "result": "Hoja consagrada", "count": 1, "pattern": [" G ", "GSG", " # "], "key": {"#": "Palo", "G": "Lingote de oro", "S": "Fragmento antiguo"}}, {"id": "short_bow", "type": "minecraft:crafting_shaped", "cat": "Armas y Herramientas", "desc": "Se tensa mucho más rápido; flechas algo más flojas", "result": "Arco corto", "count": 1, "pattern": [" #S", "# X", " #X"], "key": {"#": "Palo", "S": "Seda de araña", "X": "Hilo"}}, {"id": "sleep_tea", "type": "minecraft:crafting_shapeless", "cat": "Médico", "desc": "Calma el insomnio y, durante 5 minutos, te duermes sin problema al acostarte.", "result": "Infusión de amapola", "count": 1, "ingredients": [{"name": "Agua purificada", "count": 1}, {"name": "Amapola", "count": 1}, {"name": "Panal", "count": 1}]}, {"id": "splint", "type": "minecraft:crafting_shaped", "cat": "Médico", "desc": "Inmoviliza un esguince o una fractura. Una fractura solo sana entablillada.", "result": "Férula", "count": 1, "pattern": ["SRS"], "key": {"S": "Palo", "R": "Trapo"}}, {"id": "stabilizer_tonic", "type": "minecraft:crafting_shapeless", "cat": "Médico", "desc": "Controla el temblor y la torpeza durante 10 minutos.", "result": "Tónico estabilizador", "count": 1, "ingredients": [{"name": "Agua purificada", "count": 1}, {"name": "Rodaja de sandía reluciente", "count": 1}, {"name": "Bayas luminosas", "count": 1}]}, {"id": "sterile_bandage", "type": "minecraft:crafting_shapeless", "cat": "Médico", "desc": "Detiene hemorragias fuertes, cierra una herida y reduce mucho el riesgo de infección.", "result": "Venda estéril", "count": 2, "ingredients": [{"name": "Venda", "count": 2}, {"name": "Antiséptico", "count": 1}]}, {"id": "survivor_boots", "type": "minecraft:smithing_transform", "cat": "Armaduras", "desc": "Superviviente: mejor defensa que la netherita, −8 % de fuego, −10 % de congelación y gran aislamiento por pieza", "result": "Botas de superviviente", "count": 1, "template": "Placa de superviviente", "base": "Botas de netherita", "addition": "Escama del vacío"}, {"id": "survivor_chestplate", "type": "minecraft:smithing_transform", "cat": "Armaduras", "desc": "Superviviente: mejor defensa que la netherita, −8 % de fuego, −10 % de congelación y gran aislamiento por pieza", "result": "Peto de superviviente", "count": 1, "template": "Placa de superviviente", "base": "Peto de netherita", "addition": "Escama del vacío"}, {"id": "survivor_helmet", "type": "minecraft:smithing_transform", "cat": "Armaduras", "desc": "Superviviente: mejor defensa que la netherita, −8 % de fuego, −10 % de congelación y gran aislamiento por pieza", "result": "Casco de superviviente", "count": 1, "template": "Placa de superviviente", "base": "Casco de netherita", "addition": "Escama del vacío"}, {"id": "survivor_leggings", "type": "minecraft:smithing_transform", "cat": "Armaduras", "desc": "Superviviente: mejor defensa que la netherita, −8 % de fuego, −10 % de congelación y gran aislamiento por pieza", "result": "Grebas de superviviente", "count": 1, "template": "Placa de superviviente", "base": "Grebas de netherita", "addition": "Escama del vacío"}, {"id": "survivor_plating", "type": "minecraft:crafting_shapeless", "cat": "Materiales y Bloques", "desc": "Plantilla de herrería: mejora la netherita a superviviente", "result": "Placa de superviviente", "count": 1, "ingredients": [{"name": "Fragmento antiguo", "count": 2}, {"name": "Núcleo ígneo", "count": 2}, {"name": "Escama del vacío", "count": 1}, {"name": "Aleación de las pruebas", "count": 2}]}, {"id": "war_hammer", "type": "minecraft:crafting_shaped", "cat": "Armas y Herramientas", "desc": "Pesada: mucho daño y empuje, muy lenta", "result": "Martillo de guerra", "count": 1, "pattern": ["BIB", " # ", " # "], "key": {"#": "Palo", "B": "Bloque de hierro", "I": "Lingote de hierro"}}, {"id": "wool_lining", "type": "minecraft:crafting_shapeless", "cat": "Supervivencia", "desc": "Forrada de lana: abriga mucho con frío", "result": "Forro de lana", "count": 1, "ingredients": [{"name": "Lana (cualquiera)", "count": 3}, {"name": "Hilo", "count": 1}]}];
+const CONFIG = [{"section": "Modules", "items": [{"key": "modules.health", "type": "boolean", "default": "true"}, {"key": "modules.hydration", "type": "boolean", "default": "true"}, {"key": "modules.temperature", "type": "boolean", "default": "true"}, {"key": "modules.nutrition", "type": "boolean", "default": "true"}, {"key": "modules.diseases", "type": "boolean", "default": "true"}, {"key": "modules.perception", "type": "boolean", "default": "true"}, {"key": "modules.motorSymptoms", "type": "boolean", "default": "true"}, {"key": "modules.sleep", "type": "boolean", "default": "true"}, {"key": "modules.giantEvent", "type": "boolean", "default": "true"}, {"key": "modules.spiders", "type": "boolean", "default": "true"}, {"key": "modules.mobAI", "type": "boolean", "default": "true"}, {"key": "modules.mobsLeaveBoats", "type": "boolean", "default": "true"}, {"key": "modules.nightDanger", "type": "boolean", "default": "true"}, {"key": "modules.spawnConditions", "type": "boolean", "default": "true"}, {"key": "modules.blockDecay", "type": "boolean", "default": "true"}, {"key": "modules.glassArrows", "type": "boolean", "default": "true"}, {"key": "modules.goldOnlyInBadlands", "type": "boolean", "default": "true"}, {"key": "modules.trialChambers", "type": "boolean", "default": "true"}, {"key": "modules.progression", "type": "boolean", "default": "true"}, {"key": "modules.gear", "type": "boolean", "default": "true"}, {"key": "modules.worldEvents", "type": "boolean", "default": "true"}, {"key": "modules.dynamicDifficulty", "type": "boolean", "default": "true"}]}, {"section": "Health", "items": [{"key": "health.disableNaturalRegeneration", "type": "boolean", "default": "true"}, {"key": "health.bleedChanceMultiplier", "type": "double", "default": "1.0"}, {"key": "health.bleedDamageMultiplier", "type": "double", "default": "1.0"}, {"key": "health.fallInjuryMultiplier", "type": "double", "default": "1.0"}, {"key": "health.infectionRateMultiplier", "type": "double", "default": "1.0"}, {"key": "health.sleepHealAmount", "type": "double", "default": "6.0"}, {"key": "health.secondsPerHealPoint", "type": "double", "default": "2.0"}, {"key": "health.treatmentDurationMultiplier", "type": "double", "default": "1.0"}, {"key": "health.enemyInfection", "type": "boolean", "default": "true"}, {"key": "health.enemyInfectionMultiplier", "type": "double", "default": "1.0"}]}, {"section": "Hydration", "items": [{"key": "hydration.drainPerDay", "type": "double", "default": "35.0"}, {"key": "hydration.heatMultiplier", "type": "double", "default": "2.5"}, {"key": "hydration.activityMultiplier", "type": "double", "default": "2.0"}, {"key": "hydration.waterRiskMultiplier", "type": "double", "default": "1.0"}, {"key": "hydration.dehydrationDamage", "type": "boolean", "default": "true"}]}, {"section": "Temperature", "items": [{"key": "temperature.changeRate", "type": "double", "default": "1.0"}, {"key": "temperature.biomeScale", "type": "double", "default": "1.0"}, {"key": "temperature.heatSourceRadius", "type": "int", "default": "3"}, {"key": "temperature.extremeTemperatureDamage", "type": "boolean", "default": "true"}, {"key": "temperature.woolLiningWarmth", "type": "double", "default": "2.5"}, {"key": "temperature.lightLiningCooling", "type": "double", "default": "1.25"}, {"key": "temperature.humidHeat", "type": "double", "default": "3.0"}, {"key": "temperature.warmFoodSeconds", "type": "int", "default": "180"}, {"key": "temperature.warmFoodBonus", "type": "double", "default": "6.0"}, {"key": "temperature.heatFatiguePerMinute", "type": "double", "default": "1.0"}, {"key": "temperature.shiverExhaustionPerMinute", "type": "double", "default": "1.5"}]}, {"section": "Nutrition", "items": [{"key": "nutrition.rawFoodRiskMultiplier", "type": "double", "default": "1.0"}, {"key": "nutrition.nutrientDecayDays", "type": "double", "default": "4.0"}, {"key": "nutrition.spoilage", "type": "boolean", "default": "true"}, {"key": "nutrition.spoilageSpeed", "type": "double", "default": "1.0"}, {"key": "nutrition.hungerPenalties", "type": "boolean", "default": "true"}, {"key": "nutrition.cookedFoodHealing", "type": "boolean", "default": "true"}, {"key": "nutrition.nutrientEffects", "type": "boolean", "default": "true"}, {"key": "nutrition.nutrientRichThreshold", "type": "double", "default": "75.0"}, {"key": "nutrition.nutrientLowThreshold", "type": "double", "default": "20.0"}, {"key": "nutrition.nutrientEffectStrength", "type": "double", "default": "1.0"}, {"key": "nutrition.cookedNutrientFactor", "type": "double", "default": "1.25"}, {"key": "nutrition.rawNutrientFactor", "type": "double", "default": "0.6"}, {"key": "nutrition.heartyShare", "type": "double", "default": "0.35"}]}, {"section": "Diseases", "items": [{"key": "diseases.chanceMultiplier", "type": "double", "default": "1.0"}, {"key": "diseases.durationMultiplier", "type": "double", "default": "1.0"}, {"key": "diseases.feverRate", "type": "double", "default": "1.0"}, {"key": "diseases.parasiteRiskMultiplier", "type": "double", "default": "1.0"}, {"key": "diseases.parasiteGrowthRate", "type": "double", "default": "1.0"}, {"key": "diseases.perceptionRate", "type": "double", "default": "1.0"}, {"key": "diseases.darknessAffectsPerception", "type": "boolean", "default": "true"}, {"key": "diseases.tremorRate", "type": "double", "default": "1.0"}, {"key": "diseases.pufferfishNeurotoxin", "type": "boolean", "default": "true"}]}, {"section": "Sleep", "items": [{"key": "sleep.fatiguePerDay", "type": "double", "default": "30.0"}, {"key": "sleep.minAwakeMinutesPerNight", "type": "double", "default": "2.5"}, {"key": "sleep.insomniaRate", "type": "double", "default": "1.0"}, {"key": "sleep.sleepDifficulty", "type": "double", "default": "1.0"}, {"key": "sleep.sleepRetrySeconds", "type": "int", "default": "20"}, {"key": "sleep.nightsAwakeForGiant", "type": "int", "default": "5"}, {"key": "sleep.giantCooldownNights", "type": "int", "default": "2"}, {"key": "sleep.giantEventMaxMinutes", "type": "int", "default": "15"}, {"key": "sleep.giantEventEndsAtDawn", "type": "boolean", "default": "true"}, {"key": "sleep.giantEventMobSpawnMultiplier", "type": "double", "default": "2.0"}, {"key": "sleep.giantHealth", "type": "double", "default": "300.0"}, {"key": "sleep.giantDamage", "type": "double", "default": "10.0"}, {"key": "sleep.giantSlamDamage", "type": "double", "default": "8.0"}, {"key": "sleep.giantBreaksFoliage", "type": "boolean", "default": "true"}]}, {"section": "Mobs", "items": [{"key": "mobs.boatEscapeSeconds", "type": "double", "default": "1.5"}, {"key": "mobs.reboardCooldownSeconds", "type": "double", "default": "10.0"}, {"key": "mobs.chaseMemorySeconds", "type": "double", "default": "10.0"}, {"key": "mobs.followRangeBonus", "type": "double", "default": "0.5"}, {"key": "mobs.nightAggressionMultiplier", "type": "double", "default": "1.0"}, {"key": "mobs.nightDamageBonus", "type": "double", "default": "0.25"}, {"key": "mobs.nightSpeedBonus", "type": "double", "default": "0.1"}, {"key": "mobs.nightFollowBonus", "type": "double", "default": "0.5"}, {"key": "mobs.nightDangerRadius", "type": "int", "default": "48"}, {"key": "mobs.spawnMultiplier", "type": "double", "default": "1.0"}, {"key": "mobs.nightSpawnMultiplier", "type": "double", "default": "1.25"}, {"key": "mobs.rainSpawnMultiplier", "type": "double", "default": "1.15"}, {"key": "mobs.thunderSpawnMultiplier", "type": "double", "default": "1.5"}, {"key": "mobs.noiseDetection", "type": "boolean", "default": "true"}, {"key": "mobs.noiseRadiusMultiplier", "type": "double", "default": "1.0"}, {"key": "mobs.stealth", "type": "boolean", "default": "true"}, {"key": "mobs.specialSenses", "type": "boolean", "default": "true"}, {"key": "mobs.searchLastKnown", "type": "boolean", "default": "true"}, {"key": "mobs.tenacityByType", "type": "boolean", "default": "true"}, {"key": "mobs.unstuck", "type": "boolean", "default": "true"}, {"key": "mobs.shelterAttacks", "type": "boolean", "default": "true"}, {"key": "mobs.breachSpeed", "type": "double", "default": "1.0"}, {"key": "mobs.creeperBreach", "type": "boolean", "default": "true"}, {"key": "mobs.findEntrances", "type": "boolean", "default": "true"}, {"key": "mobs.variants", "type": "boolean", "default": "true"}, {"key": "mobs.variantChance", "type": "double", "default": "0.25"}, {"key": "mobs.groups", "type": "boolean", "default": "true"}, {"key": "mobs.groupChance", "type": "double", "default": "0.12"}, {"key": "mobs.maxHostilesForGroup", "type": "int", "default": "8"}, {"key": "mobs.abilities", "type": "boolean", "default": "true"}, {"key": "mobs.biomeBehavior", "type": "boolean", "default": "true"}]}, {"section": "Spiders", "items": [{"key": "spiders.spiderHealth", "type": "double", "default": "20.0"}, {"key": "spiders.spiderDamage", "type": "double", "default": "3.0"}, {"key": "spiders.spiderFollowRange", "type": "double", "default": "24.0"}, {"key": "spiders.spiderPoisonSeconds", "type": "double", "default": "6.0"}, {"key": "spiders.spiderPoisonLevel", "type": "int", "default": "1"}, {"key": "spiders.caveSpiderHealth", "type": "double", "default": "16.0"}, {"key": "spiders.caveSpiderDamage", "type": "double", "default": "3.0"}, {"key": "spiders.caveSpiderWitherSeconds", "type": "double", "default": "6.0"}, {"key": "spiders.caveSpiderWitherLevel", "type": "int", "default": "1"}, {"key": "spiders.spiderSpawnChance", "type": "double", "default": "1.0"}, {"key": "spiders.caveSpiderSpawnWeight", "type": "int", "default": "40"}, {"key": "spiders.caveSpiderCaveChance", "type": "double", "default": "0.35"}, {"key": "spiders.caveSpiderMineshaftChance", "type": "double", "default": "1.0"}]}, {"section": "Threat", "items": [{"key": "threat.enabled", "type": "boolean", "default": "true"}, {"key": "threat.learningDays", "type": "int", "default": "3"}, {"key": "threat.daysPerStage", "type": "int", "default": "5"}, {"key": "threat.maxStage", "type": "int", "default": "5"}, {"key": "threat.progressCounts", "type": "boolean", "default": "true"}, {"key": "threat.skillLevelsForProgress", "type": "int", "default": "12"}, {"key": "threat.forceStage", "type": "int", "default": "-1"}, {"key": "threat.maxEventChance", "type": "double", "default": "0.5"}, {"key": "threat.minNightsBetweenFloor", "type": "int", "default": "1"}, {"key": "threat.invasionStage", "type": "int", "default": "2"}, {"key": "threat.xpBonusPerStage", "type": "double", "default": "0.1"}, {"key": "threat.announce", "type": "boolean", "default": "true"}]}, {"section": "TrialChambers", "items": [{"key": "trialChambers.difficulty", "type": "double", "default": "1.0"}, {"key": "trialChambers.rewardQuality", "type": "double", "default": "1.0"}, {"key": "trialChambers.extraTotalMobs", "type": "double", "default": "0.75"}, {"key": "trialChambers.extraSimultaneousMobs", "type": "double", "default": "0.5"}, {"key": "trialChambers.maxSimultaneousMobs", "type": "int", "default": "10"}, {"key": "trialChambers.spawnIntervalFactor", "type": "double", "default": "0.7"}, {"key": "trialChambers.ominousMultiplier", "type": "double", "default": "1.5"}, {"key": "trialChambers.healthBonus", "type": "double", "default": "0.5"}, {"key": "trialChambers.damageBonus", "type": "double", "default": "0.3"}, {"key": "trialChambers.pressureRange", "type": "double", "default": "40.0"}, {"key": "trialChambers.armorChance", "type": "double", "default": "0.3"}, {"key": "trialChambers.companionChance", "type": "double", "default": "0.25"}, {"key": "trialChambers.eliteChance", "type": "double", "default": "0.08"}, {"key": "trialChambers.ominousEliteChance", "type": "double", "default": "0.25"}, {"key": "trialChambers.eliteHealthBonus", "type": "double", "default": "1.0"}]}, {"section": "Progression", "items": [{"key": "progression.xpMultiplier", "type": "double", "default": "1.0"}, {"key": "progression.levelCostMultiplier", "type": "double", "default": "1.0"}, {"key": "progression.effectStrength", "type": "double", "default": "1.0"}]}, {"section": "Gear", "items": [{"key": "gear.armorEffects", "type": "boolean", "default": "true"}, {"key": "gear.effectStrength", "type": "double", "default": "1.0"}, {"key": "gear.structureMaterials", "type": "boolean", "default": "true"}, {"key": "gear.trophyDrops", "type": "boolean", "default": "true"}, {"key": "gear.weaponBonuses", "type": "boolean", "default": "true"}, {"key": "gear.specialTools", "type": "boolean", "default": "true"}, {"key": "gear.fellingMaxLogs", "type": "int", "default": "64"}, {"key": "gear.maintenanceRepair", "type": "double", "default": "0.3"}, {"key": "gear.modifications", "type": "boolean", "default": "true"}, {"key": "gear.extraModSlots", "type": "int", "default": "0"}]}, {"section": "Events", "items": [{"key": "events.specialNightChance", "type": "double", "default": "0.12"}, {"key": "events.graceDays", "type": "int", "default": "3"}, {"key": "events.minNightsBetween", "type": "int", "default": "2"}, {"key": "events.announceOmens", "type": "boolean", "default": "true"}, {"key": "events.intensity", "type": "double", "default": "1.0"}, {"key": "events.bloodNightWeight", "type": "int", "default": "25"}, {"key": "events.fogNightWeight", "type": "int", "default": "25"}, {"key": "events.huntNightWeight", "type": "int", "default": "20"}, {"key": "events.silentNightWeight", "type": "int", "default": "15"}, {"key": "events.stormNightWeight", "type": "int", "default": "15"}, {"key": "events.highDangerChance", "type": "double", "default": "0.25"}, {"key": "events.environmentalChance", "type": "double", "default": "0.15"}, {"key": "events.minDaysBetweenEnvironmental", "type": "int", "default": "2"}, {"key": "events.galeStormWeight", "type": "int", "default": "25"}, {"key": "events.electricStormWeight", "type": "int", "default": "15"}, {"key": "events.coldSnapWeight", "type": "int", "default": "15"}, {"key": "events.drySpellWeight", "type": "int", "default": "15"}, {"key": "events.suddenChangeWeight", "type": "int", "default": "15"}, {"key": "events.undeadPlagueWeight", "type": "int", "default": "10"}, {"key": "events.undergroundGasWeight", "type": "int", "default": "10"}, {"key": "events.stormBlockDamage", "type": "boolean", "default": "true"}, {"key": "events.windStrength", "type": "double", "default": "1.0"}, {"key": "events.invasions", "type": "boolean", "default": "true"}, {"key": "events.invasionChance", "type": "double", "default": "0.07"}, {"key": "events.invasionGraceDays", "type": "int", "default": "7"}, {"key": "events.minDaysBetweenInvasions", "type": "int", "default": "5"}, {"key": "events.invasionSize", "type": "double", "default": "1.0"}, {"key": "events.maxInvadersAlive", "type": "int", "default": "60"}, {"key": "events.invadersBreakDoors", "type": "boolean", "default": "true"}, {"key": "events.invasionRewards", "type": "boolean", "default": "true"}]}, {"section": "Disasters", "items": [{"key": "disasters.enabled", "type": "boolean", "default": "true"}, {"key": "disasters.graceDays", "type": "int", "default": "6"}, {"key": "disasters.minDaysBetween", "type": "int", "default": "4"}, {"key": "disasters.dailyChance", "type": "double", "default": "0.1"}, {"key": "disasters.maxIntensity", "type": "int", "default": "3"}, {"key": "disasters.terrainDamage", "type": "boolean", "default": "true"}, {"key": "disasters.announce", "type": "boolean", "default": "true"}, {"key": "disasters.memorySize", "type": "int", "default": "20"}, {"key": "disasters.earthquakes", "type": "boolean", "default": "true"}, {"key": "disasters.earthquakeWeight", "type": "int", "default": "3"}, {"key": "disasters.earthquakeMinStage", "type": "int", "default": "1"}, {"key": "disasters.earthquakeRadius", "type": "int", "default": "40"}, {"key": "disasters.earthquakeCracks", "type": "boolean", "default": "true"}, {"key": "disasters.meteors", "type": "boolean", "default": "true"}, {"key": "disasters.meteorWeight", "type": "int", "default": "1"}, {"key": "disasters.meteorMinStage", "type": "int", "default": "2"}, {"key": "disasters.meteorCraterScale", "type": "double", "default": "1.0"}, {"key": "disasters.meteorFire", "type": "boolean", "default": "true"}, {"key": "disasters.wildfires", "type": "boolean", "default": "true"}, {"key": "disasters.wildfireWeight", "type": "int", "default": "3"}, {"key": "disasters.wildfireMinStage", "type": "int", "default": "1"}, {"key": "disasters.wildfireRadius", "type": "int", "default": "48"}, {"key": "disasters.wildfireSmokeDamage", "type": "boolean", "default": "true"}, {"key": "disasters.droughts", "type": "boolean", "default": "true"}, {"key": "disasters.droughtWeight", "type": "int", "default": "2"}, {"key": "disasters.droughtMinStage", "type": "int", "default": "1"}, {"key": "disasters.droughtRadius", "type": "int", "default": "384"}, {"key": "disasters.droughtEvaporation", "type": "boolean", "default": "true"}, {"key": "disasters.blizzards", "type": "boolean", "default": "true"}, {"key": "disasters.blizzardWeight", "type": "int", "default": "2"}, {"key": "disasters.blizzardMinStage", "type": "int", "default": "1"}, {"key": "disasters.blizzardRadius", "type": "int", "default": "256"}, {"key": "disasters.blizzardSnowLayers", "type": "int", "default": "6"}, {"key": "disasters.blizzardColdOnly", "type": "boolean", "default": "true"}, {"key": "disasters.tornadoes", "type": "boolean", "default": "true"}, {"key": "disasters.tornadoWeight", "type": "int", "default": "2"}, {"key": "disasters.tornadoMinStage", "type": "int", "default": "2"}, {"key": "disasters.tornadoSpeed", "type": "double", "default": "1.0"}, {"key": "disasters.floods", "type": "boolean", "default": "true"}, {"key": "disasters.floodWeight", "type": "int", "default": "2"}, {"key": "disasters.floodMinStage", "type": "int", "default": "1"}, {"key": "disasters.floodRadius", "type": "int", "default": "160"}, {"key": "disasters.floodContaminationDays", "type": "int", "default": "4"}, {"key": "disasters.tsunamis", "type": "boolean", "default": "true"}, {"key": "disasters.tsunamiWeight", "type": "int", "default": "1"}, {"key": "disasters.tsunamiMinStage", "type": "int", "default": "3"}, {"key": "disasters.tsunamiAfterQuake", "type": "double", "default": "0.3"}, {"key": "disasters.volcanoes", "type": "boolean", "default": "true"}, {"key": "disasters.volcanoWeight", "type": "int", "default": "1"}, {"key": "disasters.volcanoMinStage", "type": "int", "default": "3"}, {"key": "disasters.volcanoSearchRadius", "type": "int", "default": "224"}, {"key": "disasters.volcanoAshRadius", "type": "int", "default": "128"}, {"key": "disasters.volcanoGas", "type": "boolean", "default": "true"}, {"key": "disasters.invasionAfterDisaster", "type": "double", "default": "2.0"}, {"key": "disasters.disastersWorsenDiseases", "type": "boolean", "default": "true"}]}, {"section": "World", "items": [{"key": "world.blockDecayChance", "type": "double", "default": "0.05"}, {"key": "world.blockDecaySamplesPerChunkTick", "type": "int", "default": "1"}, {"key": "world.blockDecayMaxLevel", "type": "int", "default": "2"}, {"key": "world.blockDecayWetMultiplier", "type": "double", "default": "3.0"}, {"key": "world.structuresStartDecayed", "type": "boolean", "default": "true"}, {"key": "world.structureDecayChance", "type": "double", "default": "0.3"}, {"key": "world.arrowGlassMinSpeed", "type": "double", "default": "1.2"}, {"key": "world.arrowPaneMinSpeed", "type": "double", "default": "0.5"}, {"key": "world.mobArrowsBreakGlass", "type": "boolean", "default": "true"}]}, {"section": "Balance", "items": [{"key": "balance.neverInvulnerable", "type": "boolean", "default": "true"}, {"key": "balance.minDamageTaken", "type": "double", "default": "0.35"}, {"key": "balance.minImmunity", "type": "double", "default": "0.25"}, {"key": "balance.coolingFloor", "type": "double", "default": "24.0"}]}, {"section": "Effects", "items": [{"key": "client.effects.screenEffectIntensity", "type": "double", "default": "1.0"}, {"key": "client.effects.hallucinationIntensity", "type": "double", "default": "1.0"}, {"key": "client.effects.tremorIntensity", "type": "double", "default": "1.0"}, {"key": "client.effects.conditionOverlays", "type": "boolean", "default": "true"}, {"key": "client.effects.conditionSounds", "type": "boolean", "default": "true"}, {"key": "client.effects.conditionSoundVolume", "type": "double", "default": "0.8"}, {"key": "client.effects.disasterShake", "type": "double", "default": "1.0"}]}, {"section": "Integration", "items": [{"key": "integration.strainFatigue", "type": "boolean", "default": "true"}, {"key": "integration.sickNoise", "type": "boolean", "default": "true"}, {"key": "integration.armorNoise", "type": "boolean", "default": "true"}, {"key": "integration.plagueInfection", "type": "boolean", "default": "true"}, {"key": "integration.wetWounds", "type": "boolean", "default": "true"}]}, {"section": "General", "items": [{"key": "general.difficultyMultiplier", "type": "double", "default": "1.0"}, {"key": "general.tickInterval", "type": "int", "default": "20"}, {"key": "general.keepProgressionOnDeath", "type": "boolean", "default": "false"}]}, {"section": "Hud", "items": [{"key": "client.hud.enabled", "type": "boolean", "default": "true"}, {"key": "client.hud.anchor", "type": "HudAnchor", "default": "TOP_LEFT"}, {"key": "client.hud.offsetX", "type": "int", "default": "4"}, {"key": "client.hud.offsetY", "type": "int", "default": "4"}, {"key": "client.hud.showNumbers", "type": "boolean", "default": "true"}, {"key": "client.hud.showVitals", "type": "boolean", "default": "true"}, {"key": "client.hud.hideVanillaBars", "type": "boolean", "default": "false"}, {"key": "client.hud.showStatusEffects", "type": "boolean", "default": "true"}, {"key": "client.hud.dangerAlerts", "type": "boolean", "default": "true"}]}];
+
+const CHAPTER_ORDER = [
+  "s0","s_doctor","s2","s3","s4","s5","s6","s7","s8","s9","s10","s11","s12","s13","s14","s15","s16"
+];
+let viewMode = "focus";
+let activeChapter = "s0";
+let fontSize = 16;
+
+function changeFont(delta) {
+  fontSize = Math.min(21, Math.max(13, fontSize + delta));
+  document.documentElement.style.setProperty("--fz", fontSize + "px");
+}
+
+function setViewMode(mode) {
+  viewMode = mode;
+  document.getElementById("btnViewFocus").classList.toggle("active", mode === "focus");
+  document.getElementById("btnViewAll").classList.toggle("active", mode === "all");
+  applyChapterVisibility();
+}
+
+function goChapter(secId) {
+  activeChapter = secId;
+  document.querySelectorAll("#navList, .nav-list a").forEach(() => {});
+  document.querySelectorAll(".nav-list a").forEach(a => {
+    a.classList.toggle("active", a.dataset.sec === secId);
+  });
+  const link = document.querySelector(`.nav-list a[data-sec="${secId}"]`);
+  document.getElementById("activeChapterBadge").textContent = "Viendo: " + (link ? link.textContent.trim() : secId);
+  applyChapterVisibility();
+  document.querySelector(".sidebar").classList.remove("open");
+  if (viewMode === "focus") window.scrollTo({ top: 0, behavior: "smooth" });
+  else {
+    const el = document.getElementById(secId);
+    if (el) el.scrollIntoView({ behavior: "smooth" });
+  }
+}
+
+function stepChapter(dir) {
+  const idx = CHAPTER_ORDER.indexOf(activeChapter);
+  const next = CHAPTER_ORDER[idx + dir];
+  if (next) goChapter(next);
+}
+
+function applyChapterVisibility() {
+  const q = document.getElementById("globalSearch").value.trim().toLowerCase();
+  const chapters = document.querySelectorAll("section.chapter");
+  const pager = document.getElementById("chapterPager");
+  if (q) {
+    pager.style.display = "none";
+    const visRec = renderRecipes(currentCat, q);
+    let shown = 0;
+    chapters.forEach(sec => {
+      const show = sec.id === "s15" ? visRec > 0 : sec.textContent.toLowerCase().includes(q);
+      sec.classList.toggle("hidden-chapter", !show);
+      if (show) shown++;
+    });
+    document.getElementById("searchStatus").textContent = `Filtro: ${shown} secciones`;
+    return;
+  }
+  renderRecipes(currentCat, "");
+  if (viewMode === "all") {
+    chapters.forEach(sec => sec.classList.remove("hidden-chapter"));
+    pager.style.display = "none";
+    document.getElementById("searchStatus").textContent = "Modo: página completa";
+  } else {
+    chapters.forEach(sec => sec.classList.toggle("hidden-chapter", sec.id !== activeChapter));
+    pager.style.display = "flex";
+    const idx = CHAPTER_ORDER.indexOf(activeChapter);
+    document.getElementById("btnPrev").disabled = idx <= 0;
+    document.getElementById("btnNext").disabled = idx >= CHAPTER_ORDER.length - 1;
+    document.getElementById("pagerLabel").textContent = `Capítulo ${idx + 1} de ${CHAPTER_ORDER.length}`;
+    document.getElementById("searchStatus").textContent = "Modo: por capítulos";
+  }
+}
+
+document.querySelectorAll(".nav-list a").forEach(a => {
+  a.addEventListener("click", e => {
+    e.preventDefault();
+    document.getElementById("globalSearch").value = "";
+    goChapter(a.dataset.sec);
+  });
+});
+
+// Checklist
+const CHECKLIST = [
+  "Craftear Trapos (lana o 3 hilos) para emergencias de sangrado.",
+  "Craftear una Cantimplora (4 cuero + 1 hilo) y hervir agua sobre una hoguera.",
+  "Construir refugio con piedra cocida/ladrillos (evita puertas de madera sin protección cuando llegue Amenaza 1).",
+  "Cocinar siempre la carne/pescado; evitar beber agua de pantano o estancada.",
+  "Dormir antes de acumular 5 noches seguidas (o llevar Infusión de amapola).",
+  "Pulsar K y subir Orientación (Exploración) u Ojo para el agua (Supervivencia)."
+];
+function renderChecklist() {
+  const saved = JSON.parse(localStorage.getItem("uhc_check") || "{}");
+  const box = document.getElementById("checklistBox");
+  box.innerHTML = "";
+  CHECKLIST.forEach((txt, i) => {
+    const lbl = document.createElement("label");
+    lbl.className = "check-item" + (saved[i] ? " done" : "");
+    lbl.innerHTML = `<input type="checkbox" ${saved[i] ? "checked" : ""}><span>${txt}</span>`;
+    lbl.querySelector("input").addEventListener("change", e => {
+      saved[i] = e.target.checked;
+      localStorage.setItem("uhc_check", JSON.stringify(saved));
+      lbl.classList.toggle("done", e.target.checked);
+    });
+    box.appendChild(lbl);
+  });
+}
+
+// Doctor Interactivo
+const SYMPTOMS = [
+  { id:"bleed", label:"🩸 Sangrado / Herida abierta", title:"Herida abierta o Hemorragia (I–III)",
+    cause:"Golpes de enemigos (sobre todo armas afiladas y flechas).",
+    action:"Usa <strong>Venda</strong>, <strong>Venda estéril</strong> o <strong>Botiquín</strong> (el Trapo tapa la herida pero es sucio y puede infectar). <em>No corras mientras sangras (×1.5).</em>" },
+  { id:"infect", label:"🦠 Infección", title:"Infección en herida o por no-muerto",
+    cause:"Heridas abiertas, trapos sucios, meterte herido al agua, o golpes de zombis/ahogados.",
+    action:"Desinfecta con <strong>Antiséptico</strong> (frena infección leve) y toma <strong>Antibióticos</strong> (activos 8 min; las graves requieren 2 dosis). Mantén la comida ≥14." },
+  { id:"leg", label:"🦴 Cojera / Dolor al correr", title:"Esguince o Fractura de pierna",
+    cause:"Caídas desde ~7+ bloques (esguince) o ~11+ bloques (fractura).",
+    action:"Aplica una <strong>Férula</strong> (obligatoria para curar fracturas en 3 días; duplica curación del esguince). Toma <strong>Analgésicos</strong> para quitar dolor y cojera 5 min." },
+  { id:"fever", label:"🌡️ Fiebre alta", title:"Fiebre (I–III)",
+    cause:"Infección moderada/grave, parásitos avanzados o frío estando empapado.",
+    action:"Trata la infección/parásitos de raíz y bebe <strong>Infusión de hierbas</strong> (controla 5 min) o analgésicos. Sube temperatura y gasta mucha agua." },
+  { id:"parasites", label:"🪱 Hambre constante / Robo de nutrientes", title:"Parásitos intestinales",
+    cause:"Beber agua estancada/de pantano/río sin hervir o comer carne/pescado crudos o podridos.",
+    action:"<strong>No se curan solos.</strong> Toma <strong>Antiparasitario</strong> (nivel III puede requerir 2 dosis)." },
+  { id:"poison", label:"🤢 Náuseas / Vómitos", title:"Intoxicación alimentaria",
+    cause:"Comida cruda, pasada/podrida o agua contaminada.",
+    action:"Se pasa en minutos, pero toma <strong>Carbón activado</strong> (reduce a la mitad y quita 1 min) y duerme." },
+  { id:"cold", label:"❄️ Tiritando / Congelación", title:"Hipotermia",
+    cause:"Frío, lluvia, nieve polvo, agua fría o estar mojado sin abrigo.",
+    action:"Acércate a una <strong>hoguera</strong> (3× más rápido), ponte cuero o armadura con <strong>Forro de lana</strong>, sécate y come un guiso caliente." },
+  { id:"heat", label:"🔥 Sudor / Golpe de calor", title:"Hipertermia",
+    cause:"Desiertos, Nether o llevar armadura metálica bajo el sol.",
+    action:"Busca sombra o cuevas, quítate el metal, bebe agua segura o equipa <strong>Forro ligero</strong>." },
+  { id:"mind", label:"👁️ Sombras / Sonidos irreales", title:"Percepción alterada (ficticio)",
+    cause:"Oscuridad prolongada bajo tierra, noches sin dormir o fiebre alta.",
+    action:"Sal a la luz/cielo abierto, duerme, acompaña a otros jugadores o bebe <strong>Infusión calmante</strong> (10 min)." },
+  { id:"tremor", label:"🫨 Manos temblorosas / Suelta bloques", title:"Temblor motor (ficticio)",
+    cause:"Hipotermia, fiebre muy alta, agotamiento o pez globo crudo.",
+    action:"Abrígate, descansa o bebe <strong>Tónico estabilizador</strong> (10 min)." },
+  { id:"insomnia", label:"😴 No puedo dormirme", title:"Insomnio / Agotamiento",
+    cause:"Varias noches sin dormir, dolor sin tratar, fiebre o mente inquieta.",
+    action:"Cura dolor/fiebre, bebe <strong>Infusión de amapola</strong> (seda 5 min) y acuéstate antes de llegar a 5 noches (¡o vendrá El Gigante!)." }
+];
+const selectedSymptoms = new Set();
+function renderDoctor() {
+  const row = document.getElementById("symptomChips");
+  row.innerHTML = "";
+  SYMPTOMS.forEach(s => {
+    const b = document.createElement("button");
+    b.className = "chip-btn" + (selectedSymptoms.has(s.id) ? " selected" : "");
+    b.textContent = s.label;
+    b.onclick = () => {
+      if (selectedSymptoms.has(s.id)) selectedSymptoms.delete(s.id);
+      else selectedSymptoms.add(s.id);
+      renderDoctor();
+    };
+    row.appendChild(b);
+  });
+  const res = document.getElementById("doctorResult");
+  if (selectedSymptoms.size === 0) {
+    res.className = "callout info";
+    res.innerHTML = "Selecciona uno o más síntomas arriba para obtener el diagnóstico y tratamiento paso a paso.";
+    return;
+  }
+  res.className = "callout ok";
+  res.innerHTML = [...selectedSymptoms].map(id => {
+    const s = SYMPTOMS.find(x => x.id === id);
+    return `<div style="margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.1)">
+      <strong style="color:#fff">${s.title}</strong><br>
+      <small style="color:var(--muted)">Causa: ${s.cause}</small><br>
+      <span>Acción: ${s.action}</span>
+    </div>`;
+  }).join("");
+}
+
+// Skill Simulator
+const SKILL_CATS = [
+  { id:"endurance", name:"Resistencia", how:"Aguantar penurias", skills:[
+    { id:"stamina", name:"Aguante", fmt:r => `−${r*12}% cansancio` },
+    { id:"hardiness", name:"Piel curtida", fmt:r => `+${r*15}% res. térmica` },
+    { id:"recovery", name:"Recuperación", fmt:r => `−${r*10}% agotamiento` },
+  ]},
+  { id:"survival", name:"Supervivencia", how:"Minar, cosechar, comer", skills:[
+    { id:"forager", name:"Recolector", fmt:r => `${r*10}% doble mena/cultivo` },
+    { id:"frugal", name:"Buen provecho", fmt:r => `+${r*10}% nutrientes / −${r*10}% riesgo` },
+    { id:"water_sense", name:"Ojo para el agua", fmt:r => `Ver calidad · −${r*25}% riesgo` },
+  ]},
+  { id:"combat", name:"Combate", how:"Derrotar enemigos", skills:[
+    { id:"weapon_control", name:"Control de armas", fmt:r => `+${r*5}% vel. ataque` },
+    { id:"guard", name:"Guardia", fmt:r => `+${r} armadura · +${r*5}% res. KB` },
+    { id:"marksman", name:"Puntería", fmt:r => `+${r*10}% daño flechas` },
+  ]},
+  { id:"medicine", name:"Medicina", how:"Tratar tus heridas", skills:[
+    { id:"treatment", name:"Tratamiento eficaz", fmt:r => `+${r*15}% curación` },
+    { id:"wound_care", name:"Cuidado de heridas", fmt:r => `−${r*15}% sangrado` },
+    { id:"asepsis", name:"Asepsia", fmt:r => `−${r*20}% riesgo infección` },
+  ]},
+  { id:"exploration", name:"Exploración", how:"Viajar y explorar", skills:[
+    { id:"orientation", name:"Orientación", fmt:r => r===1?"Rumbo":r===2?"Rumbo + Y":"Rumbo + X,Y,Z" },
+    { id:"caver", name:"Espeleólogo", fmt:r => `A cubierto: +${r*8}% minado, +${r} blq caída` },
+    { id:"instinct", name:"Instinto", fmt:r => `Alerta acecho ${4 + r*6} blq` },
+  ]}
+];
+const skillRanks = {};
+function renderSkills() {
+  const grid = document.getElementById("skillSimGrid");
+  grid.innerHTML = "";
+  let total = 0;
+  SKILL_CATS.forEach(cat => {
+    let catSpent = cat.skills.reduce((a,s)=> a + (skillRanks[s.id]||0), 0);
+    total += catSpent;
+    const reqLvl = Math.max(catSpent, ...cat.skills.map(s => [0,1,3,6][skillRanks[s.id]||0]));
+    const xpNeeded = reqLvl > 0 ? 50 * reqLvl * (reqLvl + 1) : 0;
+    const box = document.createElement("div");
+    box.className = "cat-box";
+    box.innerHTML = `
+      <div class="cat-head">
+        <div><strong>${cat.name}</strong><br><small style="color:var(--muted)">${cat.how}</small></div>
+        <div style="text-align:right"><span class="tag">Nv mín: ${reqLvl}/9</span><br><small style="color:var(--amber)">${xpNeeded} XP</small></div>
+      </div>
+    `;
+    cat.skills.forEach(sk => {
+      const r = skillRanks[sk.id] || 0;
+      const row = document.createElement("div");
+      row.className = "skill-row";
+      row.innerHTML = `
+        <div>
+          <strong style="font-size:.9rem">${sk.name}</strong><br>
+          <small style="color:var(--green)">${r > 0 ? sk.fmt(r) : "Sin desbloquear"}</small>
+        </div>
+        <div class="rank-dots">
+          ${[1,2,3].map(n => `<button class="rank-dot ${r >= n ? "on" : ""}" onclick="toggleSkill('${sk.id}', ${n})">${n}</button>`).join("")}
+        </div>
+      `;
+      box.appendChild(row);
+    });
+    grid.appendChild(box);
+  });
+  document.getElementById("simSummary").textContent = `${total} rangos asignados (${total >= 12 ? "Cuenta como hito de Amenaza +1!" : `${12-total} más para hito de Amenaza`})`;
+}
+function toggleSkill(id, n) {
+  const cur = skillRanks[id] || 0;
+  skillRanks[id] = cur === n ? n - 1 : n;
+  renderSkills();
+}
+function maxAllSkills() { SKILL_CATS.forEach(c => c.skills.forEach(s => skillRanks[s.id] = 3)); renderSkills(); }
+function resetSkills() { Object.keys(skillRanks).forEach(k => delete skillRanks[k]); renderSkills(); }
+
+// Gear Simulator
+const ARMOR_DB = {
+  explorer:   { name:"Explorador", def:12, tough:0, slots:2, warmth:1.5, heat:-1.0, speed:3, fall:10, expl:0, fire:0, freeze:0, inf:0, heal:0, stealth:0 },
+  medical:    { name:"Médica", def:9, tough:0, slots:2, warmth:0.75, heat:0, speed:0, fall:0, expl:0, fire:0, freeze:0, inf:8, heal:8, stealth:0 },
+  hunter:     { name:"Cazador", def:15, tough:0.5, slots:2, warmth:0, heat:0, speed:0, fall:0, expl:0, fire:0, freeze:0, inf:0, heal:0, stealth:6 },
+  expedition: { name:"Expedición", def:19, tough:1.5, slots:3, warmth:1.0, heat:-0.5, speed:0, fall:5, expl:8, fire:0, freeze:0, inf:0, heal:0, stealth:0 },
+  survivor:   { name:"Superviviente", def:22, tough:3.5, slots:2, warmth:2.5, heat:-2.0, speed:0, fall:0, expl:0, fire:8, freeze:10, inf:0, heal:0, stealth:0 },
+  diamond:    { name:"Diamante", def:20, tough:2.0, slots:2, warmth:0, heat:0, speed:0, fall:0, expl:0, fire:0, freeze:0, inf:0, heal:0, stealth:0 },
+  netherite:  { name:"Netherita", def:20, tough:3.0, slots:3, warmth:0, heat:0, speed:0, fall:0, expl:0, fire:0, freeze:0, inf:0, heal:0, stealth:0 }
+};
+const MOD_LIST = [
+  { id:"thermal", name:"Térmico" },
+  { id:"filter", name:"Filtro" },
+  { id:"reinforced", name:"+50% Dur." },
+  { id:"mobility", name:"Muelles" },
+  { id:"combat", name:"Combate" },
+  { id:"antiseptic", name:"Antiséptico" }
+];
+const selectedMods = new Set(["thermal", "filter"]);
+
+function renderModChips() {
+  const box = document.getElementById("simModChips");
+  box.innerHTML = "";
+  const setKey = document.getElementById("simArmorSet").value;
+  const maxSlots = ARMOR_DB[setKey].slots;
+  MOD_LIST.forEach(m => {
+    const b = document.createElement("button");
+    const active = selectedMods.has(m.id);
+    b.className = "chip-btn" + (active ? " active" : "");
+    b.style.padding = "4px 10px";
+    b.style.fontSize = ".78rem";
+    b.textContent = m.name;
+    b.onclick = () => {
+      if (active) selectedMods.delete(m.id);
+      else if (selectedMods.size < maxSlots) selectedMods.add(m.id);
+      else {
+        const first = selectedMods.values().next().value;
+        selectedMods.delete(first);
+        selectedMods.add(m.id);
+      }
+      updateGearSim();
+    };
+    box.appendChild(b);
+  });
+}
+
+function updateGearSim() {
+  const setKey = document.getElementById("simArmorSet").value;
+  const a = ARMOR_DB[setKey];
+  while (selectedMods.size > a.slots) {
+    selectedMods.delete(selectedMods.values().next().value);
+  }
+  renderModChips();
+  const lining = document.getElementById("simLining").value;
+  const warmth = a.warmth * 4 + (lining === "wool" ? 2.5 : 0) + (selectedMods.has("thermal") ? 1.5 * 4 : 0);
+  const heat = a.heat * 4 + (lining === "light" ? -1.25 : 0) + (selectedMods.has("thermal") ? -1.25 * 4 : 0);
+  const tough = a.tough * 4 + (selectedMods.has("combat") ? 4 : 0);
+  const speed = Math.min(15, a.speed * 4 + (selectedMods.has("mobility") ? 3 * 4 : 0));
+  const fallRed = Math.min(80, a.fall * 4) + (selectedMods.has("mobility") ? Math.min(30, 6 * 4) : 0);
+  const infRed = Math.min(50, a.inf * 4 + (selectedMods.has("antiseptic") ? 5 * 4 : 0));
+  const fxRed = selectedMods.has("filter") ? Math.min(40, 12 * 4) : 0;
+
+  document.getElementById("gearSimStats").innerHTML = `
+    <div class="stat-kpi"><small>Defensa / Dureza</small><strong>${a.def} / ${tough.toFixed(1)}</strong></div>
+    <div class="stat-kpi"><small>Abrigo / Frescor</small><strong>+${warmth.toFixed(1)} / ${heat.toFixed(1)}</strong></div>
+    <div class="stat-kpi"><small>Velocidad / Caída</small><strong>+${speed}% / −${Math.min(80, fallRed)}%</strong></div>
+    <div class="stat-kpi"><small>Antisép. / Filtro ef.</small><strong>−${infRed}% / −${fxRed}%</strong></div>
+    <div class="stat-kpi"><small>Ranuras usadas</small><strong>${selectedMods.size} / ${a.slots}</strong></div>
+    <div class="stat-kpi"><small>Durabilidad</small><strong>${selectedMods.has("reinforced") ? "+50 % extra" : "Base"}</strong></div>
+  `;
+  document.getElementById("gearSimNote").textContent =
+    `*Nota técnica del mod: en el código actual (Mods.tier), las armaduras Expedición tienen 3 ranuras y el resto de piezas del mod 2 ranuras. El tope conjunto de velocidad de Explorador + Muelles es +15 %.`;
+}
+
+// Recipes
+let currentCat = "ALL";
+function renderRecipes(cat = "ALL", q = "") {
+  const grid = document.getElementById("recipesGrid");
+  grid.innerHTML = "";
+  const ql = q.trim().toLowerCase();
+  let visible = 0;
+  for (const r of RECIPES) {
+    if ((cat !== "ALL" && r.cat !== cat) || (ql && !JSON.stringify(r).toLowerCase().includes(ql))) continue;
+    visible++;
+    const card = document.createElement("div");
+    card.className = "recipe-card";
+    card.onclick = () => openRecipeModal(r);
+    card.innerHTML = `
+      <div class="recipe-title">
+        <span>${r.result}${r.count > 1 ? ` <span style="color:var(--green)">×${r.count}</span>` : ""}</span>
+        <span class="tag">${r.cat}</span>
+      </div>
+      ${recipeVisual(r)}
+    `;
+    grid.appendChild(card);
+  }
+  if (!visible) grid.innerHTML = `<p style="color:var(--muted)">No hay recetas que coincidan.</p>`;
+  return visible;
+}
+
+function recipeVisual(r) {
+  if (r.type === "minecraft:crafting_shaped") {
+    const rows = [...r.pattern];
+    while (rows.length < 3) rows.push("   ");
+    let slots = "";
+    for (let row of rows) {
+      for (let ch of row.padEnd(3, " ").slice(0, 3)) {
+        slots += (ch === " " || !r.key[ch])
+          ? `<div class="craft-slot empty">·</div>`
+          : `<div class="craft-slot">${r.key[ch]}</div>`;
+      }
+    }
+    return `<div class="craft-grid">${slots}</div>`;
+  }
+  if (r.type === "minecraft:crafting_shapeless") {
+    return `<div class="ing-list">${r.ingredients.map(i => `<span class="ing-chip">${i.count>1?i.count+"× ":""}${i.name}</span>`).join("")}</div>`;
+  }
+  if (r.type === "minecraft:smithing_transform") {
+    return `<div class="ing-list"><span class="ing-chip">Plantilla: ${r.template}</span><span class="ing-chip">Base: ${r.base}</span><span class="ing-chip">+ ${r.addition}</span></div>`;
+  }
+  if (r.ticks !== undefined) {
+    const st = r.type.includes("smoking") ? "Ahumador" : r.type.includes("campfire") ? "Hoguera" : "Horno";
+    return `<div class="ing-list"><span class="ing-chip">${r.ingredient}</span><span class="ing-chip">${st} (${(r.ticks/20).toFixed(0)} s)</span></div>`;
+  }
+  return `<p style="margin:0;color:var(--muted);font-size:.84rem">${r.special}</p>`;
+}
+
+function openRecipeModal(r) {
+  document.getElementById("modalTitle").textContent = r.result + (r.count > 1 ? ` (×${r.count})` : "");
+  document.getElementById("modalBody").innerHTML = `
+    <span class="tag">${r.cat}</span> <code style="margin-left:6px">${r.id}</code>
+    ${r.desc ? `<p style="margin:12px 0;color:#d7e3f7">${r.desc}</p>` : "<div style='height:10px'></div>"}
+    ${recipeVisual(r)}
+  `;
+  document.getElementById("recipeModal").classList.add("open");
+}
+function closeModal() { document.getElementById("recipeModal").classList.remove("open"); }
+
+document.getElementById("recipeFilters").addEventListener("click", e => {
+  const btn = e.target.closest(".chip-btn");
+  if (!btn) return;
+  document.querySelectorAll("#recipeFilters .chip-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  currentCat = btn.dataset.cat;
+  renderRecipes(currentCat, document.getElementById("globalSearch").value);
+});
+
+// Config
+function renderConfig() {
+  const c = document.getElementById("configContainer");
+  c.innerHTML = "";
+  for (const sec of CONFIG) {
+    const det = document.createElement("details");
+    det.open = sec.section === "Modules";
+    const rows = sec.items.map(it =>
+      `<tr><td><code>${it.key}</code></td><td>${it.type}</td><td><code>${it.default}</code></td></tr>`
+    ).join("");
+    det.innerHTML = `
+      <summary><span>Config: ${sec.section}</span><span class="tag">${sec.items.length} opciones</span></summary>
+      <div class="table-wrap" style="margin:0;border:none;border-radius:0;">
+        <table><thead><tr><th>Clave</th><th>Tipo</th><th>Por defecto</th></tr></thead><tbody>${rows}</tbody></table>
+      </div>
+    `;
+    c.appendChild(det);
+  }
+}
+
+document.getElementById("globalSearch").addEventListener("input", e => {
+  const q = e.target.value.trim().toLowerCase();
+  if (q) {
+    document.querySelectorAll("#configContainer details").forEach(d => {
+      let anyRow = false;
+      d.querySelectorAll("tbody tr").forEach(tr => {
+        const m = tr.textContent.toLowerCase().includes(q);
+        tr.classList.toggle("hidden-row", !m);
+        if (m) anyRow = true;
+      });
+      d.style.display = anyRow ? "" : "none";
+      if (anyRow) d.open = true;
+    });
+  } else {
+    document.querySelectorAll("#configContainer details").forEach(d => {
+      d.style.display = "";
+      d.querySelectorAll("tbody tr").forEach(tr => tr.classList.remove("hidden-row"));
+    });
+  }
+  applyChapterVisibility();
+});
+
+renderChecklist();
+renderDoctor();
+renderSkills();
+updateGearSim();
+renderConfig();
+applyChapterVisibility();
+</script>
+</body>
+</html>
